@@ -61,3 +61,24 @@ void CopyWord(){
           currentChar = BLANK atau currentChar = MARK;
           currentChar adalah karakter sesudah karakter terakhir yang diakuisisi.
           Jika panjang kata melebihi NMax, maka sisa kata "dipotong" */
+
+void StrCpy(char *dest, const char *src, int max_len){
+    int i = 0;
+
+    if (max_len <= 0) return;
+
+    while (src[i] != '\0' && i < (max_len - 1)){
+        dest[i] = src[i];
+        i++;
+    }
+
+    dest[i] = '\0';
+}
+
+int StrLen(const char *str){
+    int len = 0;
+    while (str[len] != '\0'){
+        len++;
+    }
+    return len;
+}
