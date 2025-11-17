@@ -43,4 +43,24 @@ void CopyWord();
           currentChar adalah karakter sesudah karakter terakhir yang diakuisisi.
           Jika panjang kata melebihi NMax, maka sisa kata "dipotong" */
 
+void StrCpy(char *dest, const char *src, int max_len);
+/**
+ * Menyalin string 'src' ke 'dest',
+ * menjamin null-termination.
+ *
+ * @param dest - Pointer ke buffer tujuan.
+ * @param src - Pointer ke string sumber.
+ * @param max_len - Ukuran total buffer 'dest'.
+ * Fungsi akan menulis maksimal (max_len - 1) karakter
+ * dan satu null terminator.
+ */
+
+int StrLen(const char *str);
+/**
+ * Menghitung panjang sebuah string (pengganti strlen).
+ *
+ * @param str - String yang akan dihitung.
+ * @return Jumlah karakter sebelum null terminator.
+ */
+
 #endif
