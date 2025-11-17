@@ -1,7 +1,7 @@
 #ifndef __MESINKATA_H__
 #define __MESINKATA_H__
 
-#include "boolean.h"
+#include "adt/boolean.h"
 #include "mesin_karakter/mesinkarakter.h"
 
 #define NMax 50
