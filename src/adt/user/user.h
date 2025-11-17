@@ -4,9 +4,9 @@
 #include "adt/waktu/waktu.h"
 #include "adt/mesin_kata/mesinkata.h"
 
-#define MAX_USER_ID 7
-#define MAX_USERNAME_LEN 255
-#define MAX_PASSWORD_STORED 255
+#define MAX_USER_ID 8
+#define MAX_USERNAME_LEN 256
+#define MAX_PASSWORD_STORED 256
 
 typedef struct
 {
