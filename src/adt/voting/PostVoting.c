@@ -2,10 +2,9 @@
 #include "PostVoting.h"
 
 //Konstruktor
-PostVoting CreateVotePost (char post_id[MAX_POST_ID]){
+PostVoting CreateVotePost (Post *post){
     PostVoting new_vote;
-    strcpy(new_vote.post_id,post_id);
-    new_vote.post_id[MAX_POST_ID-1] = '\0';
+    new_vote.post=post;
     new_vote.upvote=0;
     new_vote.downvote=0;
     return new_vote;
@@ -14,7 +13,7 @@ PostVoting CreateVotePost (char post_id[MAX_POST_ID]){
 
 //Selektor
 const char* GetPostIdPost (const PostVoting *vote){
-    return vote->post_id;
+    return vote->post->post_id;
 }
 
 int GetUpvotePost (PostVoting vote){

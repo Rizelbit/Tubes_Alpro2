@@ -2,10 +2,9 @@
 #include "CommentVoting.h"
 
 //Konstruktor
-CommentVoting CreateVoteComment (char post_id[MAX_POST_ID], int idx){
+CommentVoting CreateVoteComment (Post *post, int idx){
     CommentVoting new_vote;
-    strcpy(new_vote.post_id,post_id);
-    new_vote.post_id[MAX_POST_ID-1] = '\0';
+    new_vote.post=post;
     new_vote.idx=idx;
     new_vote.upvote=0;
     new_vote.downvote=0;
@@ -15,7 +14,7 @@ CommentVoting CreateVoteComment (char post_id[MAX_POST_ID], int idx){
 
 //Selektor
 const char* GetPostIdComment (const CommentVoting *vote){
-    return vote->post_id;
+    return vote->post->post_id;
 }
 
 int GetIDXComment (CommentVoting vote){

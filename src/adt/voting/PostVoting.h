@@ -2,18 +2,17 @@
 #define POST_VOTING_H
 #include <stdio.h>
 #include <string.h>
-
-#define MAX_POST_ID 5
+#include "../post/post.h"
 
 typedef struct
 {
-    char post_id[MAX_POST_ID];
+    Post *post;
     int upvote;
     int downvote;
 } PostVoting;
 
 //Konstruktor
-PostVoting CreateVotePost(char post_id[MAX_POST_ID]);
+PostVoting CreateVotePost(Post *post);
 
 //Selektor
 const char* GetPostIdPost(const PostVoting *vote);

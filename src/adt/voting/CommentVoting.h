@@ -2,19 +2,18 @@
 #define COMMENT_VOTING_H
 #include <stdio.h>
 #include <string.h>
-
-#define MAX_POST_ID 5
+#include "../post/post.h"
 
 typedef struct
 {
-    char post_id[MAX_POST_ID];
+    Post *post;
     int idx;
     int upvote;
     int downvote;
 } CommentVoting;
 
 //Konstruktor
-CommentVoting CreateVoteComment(char post_id[MAX_POST_ID], int idx);
+CommentVoting CreateVoteComment(Post *post, int idx);
 
 //Selektor
 const char* GetPostIdComment(const CommentVoting *vote);
