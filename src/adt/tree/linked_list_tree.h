@@ -4,17 +4,20 @@
 #include "..\boolean.h"
 #include "tree.h"
 #include <stdlib.h> 
-typedef TreeNode ElTypeChild;
+typedef struct treeNode* Tree;
+typedef int ElType;
+typedef Tree ElTypeChild;
+
 typedef struct nodeChild* AddressChild;
 typedef struct nodeChild {
-    ElType info;
+    ElTypeChild info;
     AddressChild next;
 } NodeChild;
 
 #define INFO(p) (p)->info
 #define NEXT(p) (p)->next
 
-AddressChild newNodeChild(ElType val);
+AddressChild newNodeChild(ElTypeChild val);
 
 typedef AddressChild ListChild;
 
@@ -25,17 +28,17 @@ void CreateListChild(ListChild *l);
 
 boolean isEmptyChild(ListChild l);
 
-ElType getElmtChild(ListChild l, int idx);
+ElTypeChild getElmtChild(ListChild l, int idx);
 
 void setElmtChild(ListChild *l, int idx, ElType val);
 
 int indexOfChild(ListChild l, ElType val);
 
-void insertFirstChild(ListChild *l, ElType val);
+void insertFirstChild(ListChild *l, ElTypeChild val);
 
-void insertLastChild(ListChild *l, ElType val);
+void insertLastChild(ListChild *l, ElTypeChild val);
 
-void insertAtChild(ListChild *l, ElType val, int idx);
+void insertAtChild(ListChild *l, ElTypeChild val, int idx);
 
 void deleteFirstChild(ListChild *l);
 

@@ -6,6 +6,8 @@
 #include "../boolean.h"
 #include "linked_list_tree.h"
 
+typedef struct nodeChild* AddressChild;
+typedef AddressChild ListChild;
 typedef int ElType;
 typedef struct treeNode* Tree;
 typedef struct treeNode{
@@ -36,11 +38,11 @@ void insertTreeLast(Tree *t, ElType val);
 
 void insertTreeAt(Tree *t, ElType val, int idx);
 
-void deleteTreeFirst(Tree *t, ElType *val);
+void deleteTreeFirst(Tree *t);
 
-void deleteTreeLast(Tree *t, ElType *val);
+void deleteTreeLast(Tree *t);
 
-void deleteTreeAt(Tree *t, int idx, ElType *val);
+void deleteTreeAt(Tree *t, int idx);
 
 int lengthTreeChild(Tree t);
 

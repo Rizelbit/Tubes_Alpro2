@@ -1,7 +1,7 @@
 #include "stdio.h"
 #include "linked_list_tree.h"
 
-AddressChild newNode(ElType val){
+AddressChild newNodeChild(ElTypeChild val){
     AddressChild p = (AddressChild)malloc(sizeof(NodeChild));
     if (p != NULL) {
         INFO(p) = val;
@@ -18,7 +18,7 @@ boolean isEmptyChild(ListChild l){
     return (FIRST(l) == NULL);
 }
 
-ElType getElmtChild(ListChild l, int idx){
+ElTypeChild getElmtChild(ListChild l, int idx){
     int i=0;
     AddressChild p=FIRST(l);
     while (p != NULL && i<idx){
@@ -35,7 +35,7 @@ void setElmtChild(ListChild *l, int idx, ElType val){
         p = NEXT(p);
         i++;
     }
-    INFO(p)=val;
+    ROOT(INFO(p))=val;
 }
 
 
@@ -43,7 +43,7 @@ int indexOfChild(ListChild l, ElType val){
     int i=0;
     AddressChild p = FIRST(l);
     while (p != NULL){
-        if (INFO(p) == val){
+        if (ROOT(INFO(p)) == val){
             return i;
         }
         p = NEXT(p);
@@ -53,7 +53,7 @@ int indexOfChild(ListChild l, ElType val){
 }
 
 
-void insertFirstChild(ListChild *l, ElType val){
+void insertFirstChild(ListChild *l, ElTypeChild val){
     AddressChild p = newNodeChild(val);
     if (p != NULL){
         NEXT(p) = FIRST(*l);
@@ -63,7 +63,7 @@ void insertFirstChild(ListChild *l, ElType val){
 }
 
 
-void insertLastChild(ListChild *l, ElType val){
+void insertLastChild(ListChild *l, ElTypeChild val){
     AddressChild p = newNodeChild(val);
     if (p != NULL) {
         if (isEmptyChild(*l)) {
@@ -80,7 +80,7 @@ void insertLastChild(ListChild *l, ElType val){
 }
 
 
-void insertAtChild(ListChild *l, ElType val, int idx){
+void insertAtChild(ListChild *l, ElTypeChild val, int idx){
     if (idx == 0){
         insertFirstChild(l, val);
     }
@@ -166,7 +166,7 @@ int lengthChild(ListChild l){
 
 ListChild concatChild(ListChild l1, ListChild l2) {
     ListChild l3;
-    CreateList(&l3);
+    CreateListChild(&l3);
     AddressChild p = FIRST(l1);
     while (p != NULL)
     {
