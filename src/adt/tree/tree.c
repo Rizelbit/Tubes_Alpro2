@@ -46,7 +46,7 @@ void insertTreeFirst(Tree *t, ElType val){
     insertFirstChild(&CHILD(*t), c);
 }
 
-void insertTreelast(Tree *t, ElType val){
+void insertTreeLast(Tree *t, ElType val){
     Tree c = newTree(val, NULL);
     insertLastChild(&CHILD(*t), c);
 }
@@ -97,8 +97,4 @@ void deleteTreeAt(Tree *t, int idx){
 
 int lengthTreeChild(Tree t){
     lengthChild(CHILD(t));
-}
-
-int main(){
-
 }
