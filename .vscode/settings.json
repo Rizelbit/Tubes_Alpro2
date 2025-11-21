@@ -58,6 +58,9 @@
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "files.associations": {
     "mesinkata.h": "c",
-    "stdio.h": "c"
+    "stdio.h": "c",
+    "boolean.h": "c",
+    "mesinkarakter.h": "c",
+    "stdlib.h": "c"
   }
 }

@@ -1,8 +1,9 @@
 #include <stdio.h>
-#include "mesin_karakter/mesinkarakter.h"
+#include "mesinkarakter.h"
 
 char currentChar;
 boolean EOP;
+FILE *pita;
 
 void START(){
     ADV();
@@ -24,3 +25,21 @@ void ADV(){
    F.S. : currentChar adalah karakter berikutnya dari currentChar yang lama,
           currentChar mungkin = MARK
           Jika  currentChar = MARK maka EOP akan menyala (true) */
+
+void START_FILE(char *filename){
+    pita = fopen(filename, "r");
+    if (pita != NULL){
+        ADV_FILE();
+    } else {
+        EOP = true;
+    }
+}
+
+void ADV_FILE(){
+    if (fscanf(pita, "%c", &currentChar) == EOF) {
+        EOP = true;
+        fclose(pita);
+    } else {
+        EOP = false;
+    }
+}

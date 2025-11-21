@@ -2,9 +2,9 @@
 #define POST_H
 
 #include <stdio.h>
-#include "adt/boolean.h"
-#include "adt/waktu/waktu.h"
-#include "adt/mesin_kata/mesinkata.h"
+#include "../boolean.h"
+#include "../waktu/waktu.h"
+#include "../mesin_kata/mesinkata.h"
 
 #define POST_ID_MAX_LEN 16
 #define POST_AUTHOR_ID_MAX_LEN 16
@@ -29,7 +29,7 @@ typedef struct {
  * F.S. : p terinisialisasi dengan nilai dari parameter.
  * Semua data string disalin ke dalam struct.
  */
-void PostCreate(Post *p,
+void CreatePost(Post *p,
                 char *post_id,
                 char *subgroddit_id,
                 char *author_id,

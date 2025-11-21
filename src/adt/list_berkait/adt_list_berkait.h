@@ -1,7 +1,7 @@
 #ifndef adt_list_berkait_H
 #define adt_list_berkait_H
 
-#include "..\boolean.h"
+#include "../boolean.h"
 #include <stdlib.h>
 typedef int ElType;
 typedef struct node* Address;

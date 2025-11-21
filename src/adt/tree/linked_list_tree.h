@@ -1,7 +1,7 @@
 #ifndef LINKED_LIST_TREE_H
 #define LINKED_LIST_TREE_H
 
-#include "..\boolean.h"
+#include "../boolean.h"
 #include "tree.h"
 #include <stdlib.h> 
 typedef struct treeNode* Tree;

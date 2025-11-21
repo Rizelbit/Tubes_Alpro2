@@ -1,7 +1,7 @@
 #include <stdio.h>
-#include "adt/post/post.h"
+#include "post.h"
 
-void PostCreate(Post *p,
+void CreatePost(Post *p,
                 char *post_id,
                 char *subgroddit_id,
                 char *author_id,
