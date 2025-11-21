@@ -1,4 +1,4 @@
-#include "adt/subgrodit/subgrodit.h"
+#include "subgrodit.h"
 
 Subgroddit CreateSubgroddit(const char* subgroddit_id, const char* name){
     Subgroddit s;

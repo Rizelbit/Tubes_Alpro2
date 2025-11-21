@@ -1,8 +1,8 @@
 #ifndef __MESINKATA_H__
 #define __MESINKATA_H__
 
-#include "adt/boolean.h"
-#include "mesin_karakter/mesinkarakter.h"
+#include "../boolean.h"
+#include "../mesin_karakter/mesinkarakter.h"
 
 #define NMax 50
 #define BLANK ' '
@@ -62,5 +62,27 @@ int StrLen(const char *str);
  * @param str - String yang akan dihitung.
  * @return Jumlah karakter sebelum null terminator.
  */
+
+boolean isStrEqual(char *s1, char *s2);
+
+/**
+ * Mengecek apakah kata 'w' sama persis dengan string 's'.
+ */
+boolean isWordStrEqual(Word w, char *s);
+
+/**
+ * Mengecek apakah kata 'w1' sama persis dengan kata 'w2'.
+ */
+boolean isWordEqual(Word w1, Word w2);
+
+void ADVWORD_CSV();
+/* Membaca kata selanjutnya dari file CSV.
+   Pemisah: Koma (,) atau Newline (\n).
+   Menangani string yang diapit tanda kutip ("..."). */
+
+void CopyWordCSV();
+
+int WordToInt(Word w);
+char* WordToString(Word w);
 
 #endif

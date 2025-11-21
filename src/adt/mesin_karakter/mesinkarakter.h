@@ -1,12 +1,13 @@
 #ifndef __MESIN_KAR_H_
 #define __MESIN_KAR_H_
 
-#include "boolean.h"
+#include "../boolean.h"
 
 #define MARK ';'
 /* State Mesin */
 extern char currentChar;
 extern boolean EOP;
+extern FILE *pita;
 
 void START();
 /* Mesin siap dioperasikan. Pita disiapkan untuk dibaca.
@@ -22,5 +23,9 @@ void ADV();
    F.S. : currentChar adalah karakter berikutnya dari currentChar yang lama,
           currentChar mungkin = MARK
           Jika  currentChar = MARK maka EOP akan menyala (true) */
+
+void START_FILE(char *filename);
+
+void ADV_FILE();
 
 #endif

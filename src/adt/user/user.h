@@ -1,8 +1,8 @@
 #ifndef USER_H
 #define USER_H
 #include <stdio.h>
-#include "adt/waktu/waktu.h"
-#include "adt/mesin_kata/mesinkata.h"
+#include "../waktu/waktu.h"
+#include "../mesin_kata/mesinkata.h"
 
 #define MAX_USER_ID 8
 #define MAX_USERNAME_LEN 256
