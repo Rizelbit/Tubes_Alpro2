@@ -5,71 +5,51 @@
 #include "../user/user.h"
 #include <stdlib.h>
 
-/* Definisi Elemen dan Node */
+/* *************** STRUCT NODE *************** */
 typedef User ElTypeUser;
-typedef struct nodeUser* AddressUser;
-typedef struct nodeUser {
+typedef struct NodeUser {
     ElTypeUser info;
-    AddressUser next;
+    struct NodeUser *next;
+    struct NodeUser *prev;
 } NodeUser;
 
-typedef AddressUser ListUser;
+/* *************** STRUCT LIST *************** */
+typedef struct ListUser {
+    int length;
+    NodeUser *front;
+    NodeUser *back;
+} ListUser;
 
-/* Selektor */
-#define INFO_USER(p) (p)->info
-#define NEXT_USER(p) (p)->next
-#define FIRST_USER(l) (l)
+/* *************** CONSTRUCTOR / DESTRUCTOR *************** */
+ListUser ListUserCreate();
+void ListUserFree(ListUser *list);
 
-/* Konstanta */
-#define IDX_UNDEF (-1)
+/* *************** MEMORY ALLOCATION *************** */
+NodeUser *NewNodeUser(ElTypeUser info);
 
-/* PROTOTYPE */
+/* *************** PREDIKAT *************** */
+boolean ListUserIsEmpty(ListUser list);
 
-AddressUser newNodeUser(ElTypeUser val);
-/* Mengembalikan alamat sebuah Node hasil alokasi */
+/* *************** GETTER / SETTER *************** */
+ElTypeUser ListUserFront(ListUser list);
+ElTypeUser ListUserBack(ListUser list);
+int ListUserLength(ListUser list);
+ElTypeUser ListUserGet(ListUser list, int index);
+void ListUserSet(ListUser list, int index, ElTypeUser value);
 
-void CreateListUser(ListUser *l);
-/* I.S. sembarang */
-/* F.S. Terbentuk list kosong */
+/* *************** OPERASI DASAR LIST *************** */
+void ListUserPushFront(ListUser *list, ElTypeUser value);
+void ListUserPopFront(ListUser *list);
+void ListUserPushBack(ListUser *list, ElTypeUser value);
+void ListUserPopBack(ListUser *list);
+void ListUserInsert(ListUser *list, int index, ElTypeUser value);
+void ListUserRemove(ListUser *list, int index);
 
-boolean isEmptyUser(ListUser l);
-/* Mengirim true jika list kosong */
+/* *************** OPERASI TAMBAHAN *************** */
+/* Mengembalikan indeks elemen dengan USER ID tertentu, -1 jika tidak ada */
+int ListUserFind(ListUser list, char* user_id_val);
 
-ElTypeUser getElmtUser(ListUser l, int idx);
-/* Mengirimkan elemen pada index idx */
-
-void setElmtUser(ListUser *l, int idx, ElTypeUser val);
-/* Mengubah elemen pada index idx menjadi val */
-
-int indexOfUser(ListUser l, char* user_id_val);
-/* Mencari index elemen berdasarkan USER ID. */
-/* Mengembalikan IDX_UNDEF jika tidak ditemukan */
-
-void insertFirstUser(ListUser *l, ElTypeUser val);
-/* Menambahkan elemen di awal list */
-
-void insertLastUser(ListUser *l, ElTypeUser val);
-/* Menambahkan elemen di akhir list */
-
-void insertAtUser(ListUser *l, ElTypeUser val, int idx);
-/* Menambahkan elemen pada index tertentu */
-
-void deleteFirstUser(ListUser *l, ElTypeUser *val);
-/* Menghapus elemen pertama */
-
-void deleteLastUser(ListUser *l, ElTypeUser *val);
-/* Menghapus elemen terakhir */
-
-void deleteAtUser(ListUser *l, int idx, ElTypeUser *val);
-/* Menghapus elemen pada index tertentu */
-
-void displayListUser(ListUser l);
-/* Menampilkan isi list ke layar */
-
-int lengthUser(ListUser l);
-/* Mengirimkan banyaknya elemen list */
-
-ListUser concatUser(ListUser l1, ListUser l2);
-/* Menggabungkan dua list */
+void ListUserPrint(ListUser list);
+ListUser ListUserConcat(ListUser l1, ListUser l2);
 
 #endif

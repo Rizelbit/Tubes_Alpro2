@@ -2,179 +2,221 @@
 #include "linked_list_user.h"
 #include "../mesin_kata/mesinkata.h"
 
-AddressUser newNodeUser(ElTypeUser val){
-    AddressUser p = (AddressUser)malloc(sizeof(NodeUser));
-    if (p != NULL) {
-        INFO_USER(p) = val;
-        NEXT_USER(p) = NULL;
+ListUser ListUserCreate() {
+    ListUser list;
+    list.length = 0;
+    list.front = NULL;
+    list.back = NULL;
+    return list;
+}
+
+void ListUserFree(ListUser *list) {
+    NodeUser *curr = list->front;
+    while (curr != NULL) {
+        NodeUser *temp = curr;
+        curr = curr->next;
+        free(temp);
     }
-    return p;
+    list->front = NULL;
+    list->back = NULL;
+    list->length = 0;
 }
 
-void CreateListUser(ListUser *l){
-    FIRST_USER(*l) = NULL;
-}
-
-boolean isEmptyUser(ListUser l){
-    return (FIRST_USER(l) == NULL);
-}
-
-ElTypeUser getElmtUser(ListUser l, int idx){
-    int i = 0;
-    AddressUser p = FIRST_USER(l);
-    while (p != NULL && i < idx){
-        p = NEXT_USER(p);
-        i++;
+NodeUser *NewNodeUser(ElTypeUser info) {
+    NodeUser *node = (NodeUser *)malloc(sizeof(NodeUser));
+    if (node != NULL) {
+        node->info = info;
+        node->next = NULL;
+        node->prev = NULL;
     }
-    return INFO_USER(p);
+    return node;
 }
 
-void setElmtUser(ListUser *l, int idx, ElTypeUser val){
-    int i = 0;
-    AddressUser p = FIRST_USER(*l);
-    while (p != NULL && i < idx){
-        p = NEXT_USER(p);
-        i++;
-    }
-    if (p != NULL) {
-        INFO_USER(p) = val;
-    }
+boolean ListUserIsEmpty(ListUser list) {
+    return list.length == 0;
 }
 
-/*  Mencari berdasarkan User ID */
-int indexOfUser(ListUser l, char* user_id_val){
-    int i = 0;
-    AddressUser p = FIRST_USER(l);
-
-    while (p != NULL){
-        if (isStrEqual(INFO_USER(p).user_id, user_id_val)){ 
-            return i;
-        }
-        p = NEXT_USER(p);
-        i++;
+ElTypeUser ListUserFront(ListUser list) {
+    if (list.front == NULL) {
+        ElTypeUser dummy = {0};
+        return dummy;
     }
-    return IDX_UNDEF;
+    return list.front->info;
 }
 
-void insertFirstUser(ListUser *l, ElTypeUser val){
-    AddressUser p = newNodeUser(val);
-    if (p != NULL){
-        NEXT_USER(p) = FIRST_USER(*l);
-        FIRST_USER(*l) = p;
+ElTypeUser ListUserBack(ListUser list) {
+    if (list.back == NULL) {
+        ElTypeUser dummy = {0};
+        return dummy;
     }
+    return list.back->info;
 }
 
-void insertLastUser(ListUser *l, ElTypeUser val){
-    AddressUser p = newNodeUser(val);
-    if (p != NULL) {
-        if (isEmptyUser(*l)) {
-            FIRST_USER(*l) = p;
-        } else {
-            AddressUser q = FIRST_USER(*l);
-            while (NEXT_USER(q) != NULL){
-                q = NEXT_USER(q);
-            }
-            NEXT_USER(q) = p;
-        }
-    }
+int ListUserLength(ListUser list) {
+    return list.length;
 }
 
-void insertAtUser(ListUser *l, ElTypeUser val, int idx){
-    if (idx == 0){
-        insertFirstUser(l, val);
+ElTypeUser ListUserGet(ListUser list, int index) {
+    if (index < 0 || index >= list.length) {
+        ElTypeUser dummy = {0};
+        return dummy;
+    }
+    NodeUser *curr;
+    if (index < list.length / 2) {
+        curr = list.front;
+        while (index-- > 0) curr = curr->next;
     } else {
-        AddressUser x = FIRST_USER(*l);
-        int i = 0;
-        while (x != NULL && i < idx - 1){
-            x = NEXT_USER(x);
-            i++;
-        }
-        if (x != NULL){
-            AddressUser p = newNodeUser(val);
-            if (p != NULL){
-                NEXT_USER(p) = NEXT_USER(x);
-                NEXT_USER(x) = p;
-            }
-        }
+        curr = list.back;
+        while (index++ < list.length - 1) curr = curr->prev;
     }
+    return curr->info;
 }
 
-void deleteFirstUser(ListUser *l, ElTypeUser *val){
-    AddressUser p = FIRST_USER(*l);
-    *val = INFO_USER(p);
-    FIRST_USER(*l) = NEXT_USER(p);
-    free(p);
-}
-
-void deleteLastUser(ListUser *l, ElTypeUser *val){
-    if (NEXT_USER(FIRST_USER(*l)) == NULL){
-        deleteFirstUser(l, val);
+void ListUserSet(ListUser list, int index, ElTypeUser value) {
+    if (index < 0 || index >= list.length) return;
+    NodeUser *curr;
+    if (index < list.length / 2) {
+        curr = list.front;
+        while (index-- > 0) curr = curr->next;
     } else {
-        AddressUser p = FIRST_USER(*l);
-        AddressUser q = NULL;
-        while (NEXT_USER(p) != NULL){
-            q = p;
-            p = NEXT_USER(p);
-        }
-        *val = INFO_USER(p);
-        NEXT_USER(q) = NULL;
-        free(p);
+        curr = list.back;
+        while (index++ < list.length - 1) curr = curr->prev;
     }
+    curr->info = value;
 }
 
-void deleteAtUser(ListUser *l, int idx, ElTypeUser *val){
-    if (idx == 0){
-        deleteFirstUser(l, val);
+void ListUserPushFront(ListUser *list, ElTypeUser value) {
+    NodeUser *new_node = NewNodeUser(value);
+    if (new_node == NULL) return;
+    new_node->next = list->front;
+    if (list->front != NULL) list->front->prev = new_node;
+    else list->back = new_node;
+    list->front = new_node;
+    list->length++;
+}
+
+void ListUserPopFront(ListUser *list) {
+    if (list->length == 0) return;
+    NodeUser *front_node = list->front;
+    if (list->length == 1) {
+        list->front = NULL;
+        list->back = NULL;
     } else {
-        AddressUser q = FIRST_USER(*l);
-        int i = 0;
-        while (q != NULL && i < idx - 1){
-            q = NEXT_USER(q);
-            i++;
-        }
-        AddressUser p = NEXT_USER(q);
-        *val = INFO_USER(p);
-        NEXT_USER(q) = NEXT_USER(p);
-        free(p);
+        list->front = front_node->next;
+        list->front->prev = NULL;
     }
+    free(front_node);
+    list->length--;
 }
 
-/* Menampilkan Username */
-void displayListUser(ListUser l){
+void ListUserPushBack(ListUser *list, ElTypeUser value) {
+    NodeUser *new_node = NewNodeUser(value);
+    if (new_node == NULL) return;
+    new_node->prev = list->back;
+    if (list->back != NULL) list->back->next = new_node;
+    else list->front = new_node;
+    list->back = new_node;
+    list->length++;
+}
+
+void ListUserPopBack(ListUser *list) {
+    if (list->length == 0) return;
+    NodeUser *back_node = list->back;
+    if (list->length == 1) {
+        list->front = NULL;
+        list->back = NULL;
+    } else {
+        list->back = back_node->prev;
+        list->back->next = NULL;
+    }
+    free(back_node);
+    list->length--;
+}
+
+void ListUserInsert(ListUser *list, int index, ElTypeUser value) {
+    if (index < 0 || index > list->length) return;
+    if (index == 0) {
+        ListUserPushFront(list, value);
+        return;
+    }
+    if (index == list->length) {
+        ListUserPushBack(list, value);
+        return;
+    }
+    NodeUser *new_node = NewNodeUser(value);
+    if (new_node == NULL) return;
+    NodeUser *curr;
+    if (index < list->length / 2) {
+        curr = list->front;
+        while (index-- > 0) curr = curr->next;
+    } else {
+        curr = list->back;
+        while (index++ < list->length - 1) curr = curr->prev;
+    }
+    new_node->next = curr;
+    new_node->prev = curr->prev;
+    curr->prev->next = new_node;
+    curr->prev = new_node;
+    list->length++;
+}
+
+void ListUserRemove(ListUser *list, int index) {
+    if (index < 0 || index >= list->length) return;
+    if (index == 0) {
+        ListUserPopFront(list);
+        return;
+    }
+    if (index == list->length - 1) {
+        ListUserPopBack(list);
+        return;
+    }
+    NodeUser *curr;
+    if (index < list->length / 2) {
+        curr = list->front;
+        while (index-- > 0) curr = curr->next;
+    } else {
+        curr = list->back;
+        while (index++ < list->length - 1) curr = curr->prev;
+    }
+    curr->prev->next = curr->next;
+    curr->next->prev = curr->prev;
+    free(curr);
+    list->length--;
+}
+
+int ListUserFind(ListUser list, char* user_id_val) {
+    NodeUser *curr = list.front;
+    int index = 0;
+    while (curr != NULL) {
+        if (isStrEqual(curr->info.user_id, user_id_val)) return index;
+        curr = curr->next;
+        index++;
+    }
+    return -1;
+}
+
+void ListUserPrint(ListUser list) {
+    NodeUser *curr = list.front;
     printf("[");
-    AddressUser p = FIRST_USER(l);
-    while (p != NULL){
-        printf("%s", INFO_USER(p).username);
-        if (NEXT_USER(p) != NULL){
-            printf(", ");
-        }
-        p = NEXT_USER(p);
+    while (curr != NULL) {
+        printf("%s", curr->info.username);
+        curr = curr->next;
+        if (curr != NULL) printf(", ");
     }
-    printf("]");
+    printf("]\n");
 }
 
-int lengthUser(ListUser l){
-    int count = 0;
-    AddressUser p = FIRST_USER(l);
-    while (p != NULL){
-        count++;
-        p = NEXT_USER(p);
+ListUser ListUserConcat(ListUser l1, ListUser l2) {
+    ListUser l3 = ListUserCreate();
+    NodeUser *p = l1.front;
+    while (p != NULL) {
+        ListUserPushBack(&l3, p->info);
+        p = p->next;
     }
-    return count;
-}
-
-ListUser concatUser(ListUser l1, ListUser l2) {
-    ListUser l3;
-    CreateListUser(&l3);
-    AddressUser p = FIRST_USER(l1);
-    while (p != NULL){
-        insertLastUser(&l3, INFO_USER(p));
-        p = NEXT_USER(p);
-    }
-    p = FIRST_USER(l2);
-    while (p != NULL){
-        insertLastUser(&l3, INFO_USER(p));
-        p = NEXT_USER(p);
+    p = l2.front;
+    while (p != NULL) {
+        ListUserPushBack(&l3, p->info);
+        p = p->next;
     }
     return l3;
 }

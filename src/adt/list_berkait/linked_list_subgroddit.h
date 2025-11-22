@@ -5,33 +5,54 @@
 #include "../subgrodit/subgrodit.h"
 #include <stdlib.h>
 
-/* Definisi Elemen dan Node */
+/* *************** STRUCT NODE *************** */
 typedef Subgroddit ElTypeSubgroddit;
-typedef struct nodeSubgroddit* AddressSubgroddit;
-typedef struct nodeSubgroddit {
+typedef struct NodeSubgroddit {
     ElTypeSubgroddit info;
-    AddressSubgroddit next;
+    struct NodeSubgroddit *next;
+    struct NodeSubgroddit *prev;
 } NodeSubgroddit;
 
-typedef AddressSubgroddit ListSubgroddit;
+/* *************** STRUCT LIST *************** */
+typedef struct ListSubgroddit {
+    int length;
+    NodeSubgroddit *front;
+    NodeSubgroddit *back;
+} ListSubgroddit;
 
-/* Selektor */
-#define INFO_SUB(p) (p)->info
-#define NEXT_SUB(p) (p)->next
-#define FIRST_SUB(l) (l)
+/* *************** CONSTRUCTOR / DESTRUCTOR *************** */
+ListSubgroddit ListSubgrodditCreate();
+void ListSubgrodditFree(ListSubgroddit *list);
 
-/* Konstanta */
-#define IDX_UNDEF (-1)
+/* *************** MEMORY ALLOCATION *************** */
+NodeSubgroddit *NewNodeSubgroddit(ElTypeSubgroddit info);
 
-/* PROTOTYPE */
+/* *************** PREDIKAT *************** */
+boolean ListSubgrodditIsEmpty(ListSubgroddit list);
 
-AddressSubgroddit newNodeSubgroddit(ElTypeSubgroddit val);
-void CreateListSubgroddit(ListSubgroddit *l);
-boolean isEmptySubgroddit(ListSubgroddit l);
+/* *************** GETTER / SETTER *************** */
+ElTypeSubgroddit ListSubgrodditFront(ListSubgroddit list);
+ElTypeSubgroddit ListSubgrodditBack(ListSubgroddit list);
+int ListSubgrodditLength(ListSubgroddit list);
+ElTypeSubgroddit ListSubgrodditGet(ListSubgroddit list, int index);
+void ListSubgrodditSet(ListSubgroddit list, int index, ElTypeSubgroddit value);
 
-AddressSubgroddit findSubgroddit(ListSubgroddit l, char* name_val);
+/* *************** OPERASI DASAR LIST *************** */
+void ListSubgrodditPushFront(ListSubgroddit *list, ElTypeSubgroddit value);
+void ListSubgrodditPopFront(ListSubgroddit *list);
+void ListSubgrodditPushBack(ListSubgroddit *list, ElTypeSubgroddit value);
+void ListSubgrodditPopBack(ListSubgroddit *list);
+void ListSubgrodditInsert(ListSubgroddit *list, int index, ElTypeSubgroddit value);
+void ListSubgrodditRemove(ListSubgroddit *list, int index);
 
-void insertLastSubgroddit(ListSubgroddit *l, ElTypeSubgroddit val);
-int lengthSubgroddit(ListSubgroddit l);
+/* *************** OPERASI TAMBAHAN *************** */
+/* Mengembalikan indeks elemen dengan NAMA Subgroddit tertentu, -1 jika tidak ada */
+int ListSubgrodditFind(ListSubgroddit list, char* name_val);
+
+/* Helper Tambahan: Mengembalikan pointer ke struct di dalam list agar bisa dimodifikasi (Post dimasukkan) */
+NodeSubgroddit* ListSubgrodditFindNode(ListSubgroddit list, char* name_val);
+
+void ListSubgrodditPrint(ListSubgroddit list);
+ListSubgroddit ListSubgrodditConcat(ListSubgroddit l1, ListSubgroddit l2);
 
 #endif

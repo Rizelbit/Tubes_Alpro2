@@ -1,178 +1,237 @@
 #include <stdio.h>
 #include "linked_list_post.h"
+#include "../mesin_kata/mesinkata.h"
 
-AddressPost newNodePost(ElTypePost val){
-    AddressPost p = (AddressPost)malloc(sizeof(NodePost));
-    if (p != NULL) {
-        INFO_POST(p) = val;
-        NEXT_POST(p) = NULL;
+ListPost ListPostCreate() {
+    ListPost list;
+    list.length = 0;
+    list.front = NULL;
+    list.back = NULL;
+    return list;
+}
+
+void ListPostFree(ListPost *list) {
+    NodePost *curr = list->front;
+    while (curr != NULL) {
+        NodePost *temp = curr;
+        curr = curr->next;
+        free(temp);
     }
-    return p;
+    list->front = NULL;
+    list->back = NULL;
+    list->length = 0;
 }
 
-void CreateListPost(ListPost *l){
-    FIRST_POST(*l) = NULL;
-}
-
-boolean isEmptyPost(ListPost l){
-    return (FIRST_POST(l) == NULL);
-}
-
-ElTypePost getElmtPost(ListPost l, int idx){
-    int i = 0;
-    AddressPost p = FIRST_POST(l);
-    while (p != NULL && i < idx){
-        p = NEXT_POST(p);
-        i++;
+NodePost *NewNodePost(ElTypePost info) {
+    NodePost *node = (NodePost *)malloc(sizeof(NodePost));
+    if (node != NULL) {
+        node->info = info;
+        node->next = NULL;
+        node->prev = NULL;
     }
-    return INFO_POST(p);
+    return node;
 }
 
-void setElmtPost(ListPost *l, int idx, ElTypePost val){
-    int i = 0;
-    AddressPost p = FIRST_POST(*l);
-    while (p != NULL && i < idx){
-        p = NEXT_POST(p);
-        i++;
-    }
-    if (p != NULL) {
-        INFO_POST(p) = val;
-    }
+boolean ListPostIsEmpty(ListPost list) {
+    return list.length == 0;
 }
 
-/* Mencari berdasarkan Post ID */
-int indexOfPost(ListPost l, char* post_id_val){
-    int i = 0;
-    AddressPost p = FIRST_POST(l);
-    while (p != NULL){
-        if (isStrEqual(INFO_POST(p).post_id, post_id_val)){
-            return i;
-        }
-        p = NEXT_POST(p);
-        i++;
+ElTypePost ListPostFront(ListPost list) {
+    if (list.front == NULL) {
+        ElTypePost dummy = {0}; 
+        return dummy;
     }
-    return IDX_UNDEF;
+    return list.front->info;
 }
 
-void insertFirstPost(ListPost *l, ElTypePost val){
-    AddressPost p = newNodePost(val);
-    if (p != NULL){
-        NEXT_POST(p) = FIRST_POST(*l);
-        FIRST_POST(*l) = p;
+ElTypePost ListPostBack(ListPost list) {
+    if (list.back == NULL) {
+        ElTypePost dummy = {0};
+        return dummy;
     }
+    return list.back->info;
 }
 
-void insertLastPost(ListPost *l, ElTypePost val){
-    AddressPost p = newNodePost(val);
-    if (p != NULL) {
-        if (isEmptyPost(*l)) {
-            FIRST_POST(*l) = p;
-        } else {
-            AddressPost q = FIRST_POST(*l);
-            while (NEXT_POST(q) != NULL){
-                q = NEXT_POST(q);
-            }
-            NEXT_POST(q) = p;
-        }
-    }
+int ListPostLength(ListPost list) {
+    return list.length;
 }
 
-void insertAtPost(ListPost *l, ElTypePost val, int idx){
-    if (idx == 0){
-        insertFirstPost(l, val);
+ElTypePost ListPostGet(ListPost list, int index) {
+    if (index < 0 || index >= list.length) {
+        ElTypePost dummy = {0};
+        return dummy;
+    }
+
+    NodePost *curr;
+    if (index < list.length / 2) {
+        curr = list.front;
+        while (index-- > 0) curr = curr->next;
     } else {
-        AddressPost x = FIRST_POST(*l);
-        int i = 0;
-        while (x != NULL && i < idx - 1){
-            x = NEXT_POST(x);
-            i++;
-        }
-        if (x != NULL){
-            AddressPost p = newNodePost(val);
-            if (p != NULL){
-                NEXT_POST(p) = NEXT_POST(x);
-                NEXT_POST(x) = p;
-            }
-        }
+        curr = list.back;
+        while (index++ < list.length - 1) curr = curr->prev;
     }
+    return curr->info;
 }
 
-void deleteFirstPost(ListPost *l, ElTypePost *val){
-    AddressPost p = FIRST_POST(*l);
-    *val = INFO_POST(p);
-    FIRST_POST(*l) = NEXT_POST(p);
-    free(p);
-}
+void ListPostSet(ListPost list, int index, ElTypePost value) {
+    if (index < 0 || index >= list.length) return;
 
-void deleteLastPost(ListPost *l, ElTypePost *val){
-    if (NEXT_POST(FIRST_POST(*l)) == NULL){
-        deleteFirstPost(l, val);
+    NodePost *curr;
+    if (index < list.length / 2) {
+        curr = list.front;
+        while (index-- > 0) curr = curr->next;
     } else {
-        AddressPost p = FIRST_POST(*l);
-        AddressPost q = NULL;
-        while (NEXT_POST(p) != NULL){
-            q = p;
-            p = NEXT_POST(p);
-        }
-        *val = INFO_POST(p);
-        NEXT_POST(q) = NULL;
-        free(p);
+        curr = list.back;
+        while (index++ < list.length - 1) curr = curr->prev;
     }
+    curr->info = value;
 }
 
-void deleteAtPost(ListPost *l, int idx, ElTypePost *val){
-    if (idx == 0){
-        deleteFirstPost(l, val);
+void ListPostPushFront(ListPost *list, ElTypePost value) {
+    NodePost *new_node = NewNodePost(value);
+    if (new_node == NULL) return;
+
+    new_node->next = list->front;
+    if (list->front != NULL) list->front->prev = new_node;
+    else list->back = new_node;
+
+    list->front = new_node;
+    list->length++;
+}
+
+void ListPostPopFront(ListPost *list) {
+    if (list->length == 0) return;
+
+    NodePost *front_node = list->front;
+    if (list->length == 1) {
+        list->front = NULL;
+        list->back = NULL;
     } else {
-        AddressPost q = FIRST_POST(*l);
-        int i = 0;
-        while (q != NULL && i < idx - 1){
-            q = NEXT_POST(q);
-            i++;
-        }
-        AddressPost p = NEXT_POST(q);
-        *val = INFO_POST(p);
-        NEXT_POST(q) = NEXT_POST(p);
-        free(p);
+        list->front = front_node->next;
+        list->front->prev = NULL;
     }
+    free(front_node);
+    list->length--;
 }
 
-/* Menampilkan ID dan Judul Post */
-void displayListPost(ListPost l){
+void ListPostPushBack(ListPost *list, ElTypePost value) {
+    NodePost *new_node = NewNodePost(value);
+    if (new_node == NULL) return;
+
+    new_node->prev = list->back;
+    if (list->back != NULL) list->back->next = new_node;
+    else list->front = new_node;
+
+    list->back = new_node;
+    list->length++;
+}
+
+void ListPostPopBack(ListPost *list) {
+    if (list->length == 0) return;
+
+    NodePost *back_node = list->back;
+    if (list->length == 1) {
+        list->front = NULL;
+        list->back = NULL;
+    } else {
+        list->back = back_node->prev;
+        list->back->next = NULL;
+    }
+    free(back_node);
+    list->length--;
+}
+
+void ListPostInsert(ListPost *list, int index, ElTypePost value) {
+    if (index < 0 || index > list->length) return;
+
+    if (index == 0) {
+        ListPostPushFront(list, value);
+        return;
+    }
+    if (index == list->length) {
+        ListPostPushBack(list, value);
+        return;
+    }
+
+    NodePost *new_node = NewNodePost(value);
+    if (new_node == NULL) return;
+
+    NodePost *curr;
+    if (index < list->length / 2) {
+        curr = list->front;
+        while (index-- > 0) curr = curr->next;
+    } else {
+        curr = list->back;
+        while (index++ < list->length - 1) curr = curr->prev;
+    }
+
+    new_node->next = curr;
+    new_node->prev = curr->prev;
+    curr->prev->next = new_node;
+    curr->prev = new_node;
+    list->length++;
+}
+
+void ListPostRemove(ListPost *list, int index) {
+    if (index < 0 || index >= list->length) return;
+
+    if (index == 0) {
+        ListPostPopFront(list);
+        return;
+    }
+    if (index == list->length - 1) {
+        ListPostPopBack(list);
+        return;
+    }
+
+    NodePost *curr;
+    if (index < list->length / 2) {
+        curr = list->front;
+        while (index-- > 0) curr = curr->next;
+    } else {
+        curr = list->back;
+        while (index++ < list->length - 1) curr = curr->prev;
+    }
+
+    curr->prev->next = curr->next;
+    curr->next->prev = curr->prev;
+    free(curr);
+    list->length--;
+}
+
+int ListPostFind(ListPost list, char* post_id_val) {
+    NodePost *curr = list.front;
+    int index = 0;
+    while (curr != NULL) {
+        if (isStrEqual(curr->info.post_id, post_id_val)) return index;
+        curr = curr->next;
+        index++;
+    }
+    return -1;
+}
+
+void ListPostPrint(ListPost list) {
+    NodePost *curr = list.front;
     printf("[");
-    AddressPost p = FIRST_POST(l);
-    while (p != NULL){
-        printf("%s: %s", INFO_POST(p).post_id, INFO_POST(p).title);
-        if (NEXT_POST(p) != NULL){
-            printf(", ");
-        }
-        p = NEXT_POST(p);
+    while (curr != NULL) {
+        printf("%s", curr->info.title);
+        curr = curr->next;
+        if (curr != NULL) printf(", ");
     }
-    printf("]");
+    printf("]\n");
 }
 
-int lengthPost(ListPost l){
-    int count = 0;
-    AddressPost p = FIRST_POST(l);
-    while (p != NULL){
-        count++;
-        p = NEXT_POST(p);
+ListPost ListPostConcat(ListPost l1, ListPost l2) {
+    ListPost l3 = ListPostCreate();
+    NodePost *p = l1.front;
+    while (p != NULL) {
+        ListPostPushBack(&l3, p->info);
+        p = p->next;
     }
-    return count;
-}
-
-ListPost concatPost(ListPost l1, ListPost l2) {
-    ListPost l3;
-    CreateListPost(&l3);
-    AddressPost p = FIRST_POST(l1);
-    while (p != NULL){
-        insertLastPost(&l3, INFO_POST(p));
-        p = NEXT_POST(p);
-    }
-    p = FIRST_POST(l2);
-    while (p != NULL){
-        insertLastPost(&l3, INFO_POST(p));
-        p = NEXT_POST(p);
+    p = l2.front;
+    while (p != NULL) {
+        ListPostPushBack(&l3, p->info);
+        p = p->next;
     }
     return l3;
 }

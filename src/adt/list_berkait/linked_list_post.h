@@ -5,55 +5,56 @@
 #include "../post/post.h"
 #include <stdlib.h>
 
-/* Definisi Elemen dan Node */
+/* *************** STRUCT NODE *************** */
 typedef Post ElTypePost;
-typedef struct nodePost* AddressPost;
-typedef struct nodePost {
+typedef struct NodePost {
     ElTypePost info;
-    AddressPost next;
+    struct NodePost *next;
+    struct NodePost *prev;
 } NodePost;
 
-typedef AddressPost ListPost;
+/* *************** STRUCT LIST *************** */
+typedef struct ListPost {
+    int length;
+    NodePost *front;
+    NodePost *back;
+} ListPost;
 
-/* Selektor */
-#define INFO_POST(p) (p)->info
-#define NEXT_POST(p) (p)->next
-#define FIRST_POST(l) (l)
+/* *************** CONSTRUCTOR / DESTRUCTOR *************** */
+ListPost ListPostCreate();
+void ListPostFree(ListPost *list);
 
-/* Konstanta */
-#define IDX_UNDEF (-1)
+/* *************** MEMORY ALLOCATION *************** */
+NodePost *NewNodePost(ElTypePost info);
 
-/* PROTOTYPE */
+/* *************** PREDIKAT *************** */
+boolean ListPostIsEmpty(ListPost list);
 
-AddressPost newNodePost(ElTypePost val);
+/* *************** GETTER / SETTER *************** */
+ElTypePost ListPostFront(ListPost list);
+ElTypePost ListPostBack(ListPost list);
+int ListPostLength(ListPost list);
 
-void CreateListPost(ListPost *l);
+/* Mengembalikan elemen indeks ke-i. Return Post kosong/sembarang jika index invalid */
+ElTypePost ListPostGet(ListPost list, int index);
 
-boolean isEmptyPost(ListPost l);
+/* Mengubah nilai indeks ke-i jika valid */
+void ListPostSet(ListPost list, int index, ElTypePost value);
 
-ElTypePost getElmtPost(ListPost l, int idx);
+/* *************** OPERASI DASAR LIST *************** */
+void ListPostPushFront(ListPost *list, ElTypePost value);
+void ListPostPopFront(ListPost *list);
+void ListPostPushBack(ListPost *list, ElTypePost value);
+void ListPostPopBack(ListPost *list);
+void ListPostInsert(ListPost *list, int index, ElTypePost value);
+void ListPostRemove(ListPost *list, int index);
 
-void setElmtPost(ListPost *l, int idx, ElTypePost val);
+/* *************** OPERASI TAMBAHAN *************** */
+/* Mengembalikan indeks elemen dengan POST ID tertentu, -1 jika tidak ada */
+int ListPostFind(ListPost list, char* post_id_val);
 
-/* Mencari index berdasarkan POST ID */
-int indexOfPost(ListPost l, char* post_id_val);
+void ListPostPrint(ListPost list);
 
-void insertFirstPost(ListPost *l, ElTypePost val);
-
-void insertLastPost(ListPost *l, ElTypePost val);
-
-void insertAtPost(ListPost *l, ElTypePost val, int idx);
-
-void deleteFirstPost(ListPost *l, ElTypePost *val);
-
-void deleteLastPost(ListPost *l, ElTypePost *val);
-
-void deleteAtPost(ListPost *l, int idx, ElTypePost *val);
-
-void displayListPost(ListPost l);
-
-int lengthPost(ListPost l);
-
-ListPost concatPost(ListPost l1, ListPost l2);
+ListPost ListPostConcat(ListPost l1, ListPost l2);
 
 #endif

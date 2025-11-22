@@ -52,7 +52,7 @@ static void LoadUsers(char *path, ListUser *l) {
         Waktu t = ParseWaktuFromString(timeStr);
 
         User u = CreateUser(uid, uname, pwd, karma, t);
-        insertLastUser(l, u);
+        ListUserPushBack(l, u);
 
         free(uid);
         free(uname);
@@ -78,8 +78,8 @@ static void LoadSubgroddits(char *path, ListSubgroddit *l) {
         char *sname = WordToString(currentWord);
 
         Subgroddit s = CreateSubgroddit(sid, sname);
-        CreateListPost(&s.posts);
-        insertLastSubgroddit(l, s);
+        s.posts = ListPostCreate();
+        ListSubgrodditPushBack(l, s);
 
         free(sid);
         free(sname);
@@ -133,19 +133,14 @@ static void LoadPosts(char *path, ListSubgroddit *subgroddits) {
         Post p;
         CreatePost(&p, pid, sid, aid, title, content, t, up, down);
 
-        AddressSubgroddit nodeSub = FIRST_SUB(*subgroddits);
-        boolean found = false;
-        while (nodeSub != NULL && !found) {
-            if (isStrEqual(INFO_SUB(nodeSub).subgroddit_id, sid)) {
-                found = true;
-                insertLastPost(&INFO_SUB(nodeSub).posts, p);
-            } else {
-                nodeSub = NEXT_SUB(nodeSub);
-            }
+        NodeSubgroddit *targetNode = ListSubgrodditFindNode(*subgroddits, sid);
+        
+        if (targetNode != NULL) {
+            ListPostPushBack(&targetNode->info.posts, p);
         }
 
         free(pid);
-        free(sid);
+        free(sid);  
         free(aid); 
         free(title);
         free(content);
