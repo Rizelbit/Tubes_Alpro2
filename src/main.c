@@ -70,5 +70,16 @@ int main() {
     printf(" TEST SELESAI \n");
     printf("================================================================\n");
 
+
+
+    /*
+    Masukkan printah
+    */
+
+    while(1) {
+        printf(">> ");
+        InputCommand();
+    }
+
     return 0;
 }
