@@ -58,7 +58,7 @@ IdxType liststatis_getLastIdx(ListStatis l);
 /* Mengirimkan indeks elemen l terakhir */
 
 /* ********** Test Indeks yang valid ********** */
-boolean liststatis_isIdxValid(ListStatis l, IdxType i);
+boolean liststatis_isIdxValid(IdxType i);
 /* Mengirimkan true jika i adalah indeks yang valid utk kapasitas List l */
 /* yaitu antara indeks yang terdefinisi utk container*/
 boolean liststatis_isIdxEff(ListStatis l, IdxType i);
