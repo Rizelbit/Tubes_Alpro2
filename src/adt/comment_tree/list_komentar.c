@@ -1,14 +1,73 @@
-#include "list_komentar.h"
 #include <stdio.h>
+#include "list_komentar.h"
 
-Comment COMMENT_NOT_FOUND = {0}; 
+void CreateListKomentar(ListKomentar *L) {
+    *L = NULL;
+}
 
-Comment GetCommentData(int comment_id, ListKomentar *L) {
-    for (int i = 0; i < L->count; i++) {
-        if (L->data[i].comment_id == comment_id) {
-            return L->data[i];
+AddressKomentar AllocateKomentar(Comment val) {
+    AddressKomentar P = (AddressKomentar)malloc(sizeof(NodeKomentar));
+    if (P != NULL) {
+        P->info = val;
+        P->next = NULL;
+    }
+    return P;
+}
+
+void InsertLastKomentar(ListKomentar *L, Comment val) {
+    AddressKomentar P = AllocateKomentar(val);
+    if (P != NULL) {
+        if (*L == NULL) {
+            *L = P;
+        } else {
+            AddressKomentar Last = *L;
+            while (Last->next != NULL) {
+                Last = Last->next;
+            }
+            Last->next = P;
         }
     }
-    
-    return COMMENT_NOT_FOUND; 
+    else {
+        printf("Alokasi gagal\n");
+        return;
+    }
+}
+
+Comment GetCommentFromList(ListKomentar L, int comment_id) {
+    AddressKomentar P = L;
+    Comment dummy = {0}; 
+
+    while (P != NULL) {
+        if (P->info.comment_id == comment_id) {
+            return P->info;
+        }
+        P = P->next;
+    }
+    return dummy;
+}
+
+int GetNewCommentID(ListKomentar L) {
+    if (L == NULL) {
+        return 1;
+    }
+
+    int maxID = 0;
+    AddressKomentar P = L;
+    while (P != NULL) {
+        if (P->info.comment_id > maxID) {
+            maxID = P->info.comment_id;
+        }
+        P = P->next;
+    }
+    return maxID + 1;
+}
+
+int LengthListKomentar(ListKomentar L) {
+    int count = 0;
+    AddressKomentar P = L;
+    while (P != NULL) {
+        count++;
+        P = P->next;
+    }
+    return count;
 }

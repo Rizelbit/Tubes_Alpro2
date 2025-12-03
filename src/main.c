@@ -4,16 +4,21 @@
 #include "adt/list_berkait/linked_list_user.h"
 #include "adt/list_berkait/linked_list_subgroddit.h"
 #include "adt/list_berkait/linked_list_post.h"
+#include "adt/comment_tree/list_komentar.h"
+#include "adt/post_comment/post_comment_manager.h"
 
 int main() {
     ListUser daftarUser = ListUserCreate();
     ListSubgroddit daftarSubgroddit = ListSubgrodditCreate();
+    ListKomentar daftarKomentar;
+    CreateListKomentar(&daftarKomentar);
+    ListManager commentManager = ListManagerCreate();
 
     printf("================================================================\n");
     printf(" TEST LOADER CONFIGURATION \n");
     printf("================================================================\n");
 
-    Load("test/sample-data-spek", &daftarUser, &daftarSubgroddit);
+    Load("test/sample-data-spek", &daftarUser, &daftarSubgroddit, &daftarKomentar, &commentManager);
 
     printf("\n================================================================\n");
     printf(" VERIFIKASI DATA USER \n");
@@ -67,10 +72,25 @@ int main() {
     }
 
     printf("\n================================================================\n");
+    printf(" VERIFIKASI DATA KOMENTAR\n");
+    printf("================================================================\n");
+    
+    int totalKomentar = LengthListKomentar(daftarKomentar);
+    printf("Jumlah Komentar Terload (Storage): %d\n", totalKomentar); 
+    
+    if (totalKomentar > 0) {
+        Comment firstComment = GetCommentFromList(daftarKomentar, 1);
+        
+        printf("  > Data Komentar Awal (ID: %d):\n", firstComment.comment_id);
+        printf("    Post ID   : %s\n", firstComment.post_id);
+        printf("    Author    : %s\n", firstComment.author_id);
+        printf("    Isi       : \"%.30s...\"\n", firstComment.content);
+        printf("    Parent ID : %d\n", firstComment.parent_comment_id);
+    }
+
+    printf("\n================================================================\n");
     printf(" TEST SELESAI \n");
     printf("================================================================\n");
-
-
 
     /*
     Masukkan printah
@@ -78,7 +98,7 @@ int main() {
 
     while(1) {
         printf(">> ");
-        InputCommand();
+        InputCommand(&daftarSubgroddit.front->info.posts, &daftarKomentar, &commentManager);
     }
 
     return 0;

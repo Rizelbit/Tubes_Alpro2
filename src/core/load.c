@@ -87,7 +87,7 @@ static void LoadSubgroddits(char *path, ListSubgroddit *l) {
     printf("Berhasil memuat subgroddit dari %s\n", path);
 }
 
-static void LoadPosts(char *path, ListSubgroddit *subgroddits) {
+static void LoadPosts(char *path, ListSubgroddit *subgroddits, ListManager *PM) {
     START_FILE(path);
     if (EOP) return;
 
@@ -132,6 +132,10 @@ static void LoadPosts(char *path, ListSubgroddit *subgroddits) {
         
         Post p;
         CreatePost(&p, pid, sid, aid, title, content, t, up, down);
+        
+        CommentTree newTree;
+        CreateCommentTree(&newTree);
+        ListManagerInsert(PM, p.post_id, newTree);
 
         NodeSubgroddit *targetNode = ListSubgrodditFindNode(*subgroddits, sid);
         
@@ -149,8 +153,84 @@ static void LoadPosts(char *path, ListSubgroddit *subgroddits) {
     printf("Berhasil memuat post dari %s\n", path);
 }
 
-void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits) {
-    char path[256];
+static void LoadComments(char *path, ListManager *PM, ListKomentar *LK) {
+    START_FILE(path);
+
+    if (EOP) {
+        printf("File comment.csv tidak ditemukan atau kosong di %s.\n", path);
+        return;
+    }
+
+    while (currentChar != '\n' && !EOP) ADV_FILE();
+    ADV_FILE();
+
+    int commentsLoaded = 0;
+    while (!EOP) {
+        ADVWORD_CSV();
+        if (EndWord) break;
+
+        Comment c;
+        char *tempStr;
+
+        // 1. Comment ID
+        c.comment_id = WordToInt(currentWord);
+        
+        // 2. Post ID
+        ADVWORD_CSV();
+        tempStr = WordToString(currentWord);
+        StrCpy(c.post_id, tempStr, POST_ID_MAX_LEN);
+        free(tempStr);
+        
+        // 3. Author ID
+        ADVWORD_CSV();
+        tempStr = WordToString(currentWord);
+        StrCpy(c.author_id, tempStr, POST_AUTHOR_ID_MAX_LEN);
+        free(tempStr);
+
+        // 4. Parent Comment ID
+        ADVWORD_CSV();
+        int val = WordToInt(currentWord);
+        if (val < 0) {
+            val = -1;
+        }
+        c.parent_comment_id = val;
+
+        // 5. Content
+        ADVWORD_CSV();
+        tempStr = WordToString(currentWord);
+        StrCpy(c.content, tempStr, COMMENT_CONTENT_MAX_LEN);
+        free(tempStr);
+
+        // 6. Upvotes
+        ADVWORD_CSV();
+        c.upvotes = WordToInt(currentWord);
+
+        // 7. Downvotes
+        ADVWORD_CSV();
+        c.downvotes = WordToInt(currentWord);
+        
+        InsertLastKomentar(LK, c); 
+        
+        CommentTree *targetTreePtr = ListManagerGetTreePointer(PM, c.post_id);
+        
+        if (targetTreePtr != NULL) {
+            if (c.parent_comment_id == ID_COMMENT_LEVEL_1) {
+                AddTopLevelComment(targetTreePtr, c);
+            } else {
+                AddReplyToComment(*targetTreePtr, c.parent_comment_id, c);
+            }
+        } 
+        else {
+            printf("Warning: Post ID %s tidak ditemukan di Comment Manager. Komentar ID %d tidak dimuat ke Tree.\n", c.post_id, c.comment_id);
+        }
+        
+        commentsLoaded++;
+    }
+    printf("Berhasil memuat %d komentar dari %s\n", commentsLoaded, path);
+}
+
+void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager ) {
+    char path[512];
 
     ConcatPath(path, folderName, "user.csv");
     LoadUsers(path, users);
@@ -159,7 +239,10 @@ void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits) {
     LoadSubgroddits(path, subgroddits);
 
     ConcatPath(path, folderName, "post.csv");
-    LoadPosts(path, subgroddits);
+    LoadPosts(path, subgroddits, manager);
+
+    ConcatPath(path, folderName, "comment.csv");
+    LoadComments(path, manager, komentar);
     
     printf("Proses Load selesai!\n");
 }

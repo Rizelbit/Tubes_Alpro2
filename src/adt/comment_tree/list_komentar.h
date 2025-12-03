@@ -1,15 +1,45 @@
-#ifndef LIST_KOMENTAR_H
-#define LIST_KOMENTAR_H
+#ifndef LINKED_LIST_KOMENTAR_H
+#define LINKED_LIST_KOMENTAR_H
 
-#include "../comment/comment.h" 
+#include "../boolean.h"
+#include "../comment/comment.h"
+#include <stdlib.h>
 
-#define MAX_COMMENTS 1000
+/* Definisi Node dan List */
+typedef struct nodeKomentar* AddressKomentar;
+typedef struct nodeKomentar {
+    Comment info;
+    AddressKomentar next;
+} NodeKomentar;
 
-typedef struct {
-    Comment data[MAX_COMMENTS];
-    int count;                 
-} ListKomentar; 
+typedef AddressKomentar ListKomentar;
 
-Comment GetCommentData(int comment_id, ListKomentar *L);
+/* Konstruktor */
+void CreateListKomentar(ListKomentar *L);
+/* I.S. Sembarang */
+/* F.S. Terbentuk List Komentar kosong */
+
+AddressKomentar AllocateKomentar(Comment val);
+/* Mengirimkan address hasil alokasi sebuah elemen */
+/* Jika alokasi berhasil, maka address tidak NULL, dan misalnya menghasilkan P, */
+/* maka INFO(P) = val, NEXT(P) = NULL */
+/* Jika alokasi gagal, mengirimkan NULL */
+
+/* Operasi List */
+void InsertLastKomentar(ListKomentar *L, Comment val);
+/* I.S. L mungkin kosong */
+/* F.S. Melakukan alokasi sebuah elemen dan menambahkan elemen list di akhir: */
+/* Elemen terakhir yang baru bernilai val jika alokasi berhasil. Jika alokasi gagal: I.S.= F.S. */
+
+/* Operasi Pencarian & Utilitas Fitur */
+Comment GetCommentFromList(ListKomentar L, int comment_id);
+/* Mencari struct Comment berdasarkan comment_id dalam List L */
+/* Mengembalikan Comment kosong (id=0) jika tidak ditemukan */
+
+int GetNewCommentID(ListKomentar L);
+/* Mengembalikan ID baru yang unik (Max ID + 1) untuk auto-increment */
+
+int LengthListKomentar(ListKomentar L);
+/* Mengirimkan banyaknya elemen list; mengirimkan 0 jika list kosong */
 
 #endif

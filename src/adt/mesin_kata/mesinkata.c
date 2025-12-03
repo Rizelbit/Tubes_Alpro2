@@ -6,7 +6,7 @@ boolean EndWord;
 Word currentWord;
 
 void IgnoreBlanks(){
-    while (currentChar == BLANK){
+    while (currentChar == BLANK || currentChar == '\n' || currentChar == '\r'){
         ADV();
     }
 }
@@ -46,7 +46,7 @@ void ADVWORD(){
 
 void CopyWord(){
     int i = 0;
-    while ((currentChar != MARK) && (currentChar != BLANK)) {
+    while ((currentChar != MARK) && (currentChar != BLANK) && (currentChar != '\n') && (currentChar != '\r')) {
         if (i < NMax) {
             currentWord.TabWord[i] = currentChar;
             i++;
@@ -135,7 +135,7 @@ void CopyWordCSV() {
 
     if (currentChar == '"') {
         inQuotes = true;
-        ADV_FILE;
+        ADV_FILE();
     }
 
     while (!EOP) {

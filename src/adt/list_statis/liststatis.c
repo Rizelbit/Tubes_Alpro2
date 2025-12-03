@@ -28,16 +28,16 @@ int liststatis_Length(ListStatis l){
 }
 
 /* *** Selektor INDEKS *** */
-IdxType liststatis_getFirstIdx(ListStatis l){
-  return 0;
-}
+// IdxType liststatis_getFirstIdx(ListStatis l){
+//   return 0;
+// }
 
 IdxType liststatis_getLastIdx(ListStatis l){
   return (liststatis_Length(l) - 1);
 }
 
 /* ********** Test Indeks yang valid ********** */
-boolean liststatis_isIdxValid(ListStatis l, IdxType i){
+boolean liststatis_isIdxValid(IdxType i){
   return ((i >= 0) && (i < CAPACITY));
 }
 

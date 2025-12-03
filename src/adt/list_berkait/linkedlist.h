@@ -1,7 +1,7 @@
 #ifndef LINKEDLIST_H
 #define LINKEDLIST_H
 
-#include "boolean.h"
+#include "../boolean.h"
 #include <stdlib.h>
 
 /* *************** STRUCT NODE *************** */

@@ -28,24 +28,36 @@ command_state FindState(Word command) {
     return INVALID;
 }
 
-void InputCommand() {
+void InputCommand(ListPost *LP, ListKomentar *LK, ListManager *PM) {
     STARTWORD();
 
     command_state now_command = FindState(currentWord);
 
     switch (now_command) {
+        case VIEW_POST:
+            HandleViewPostCommand(LP, *LK, PM);
+            break;
+        case COMMENT:
+            CommentCommand(LP, LK, PM);
+            break;
+        case DELETE_COMMENT:
+            DeleteCommentCommand(LP, LK, PM);
+            break;
         case REGISTER:
+            printf("INI REGISTER\n");
+            break;
         case LOGIN:
+            printf("INI LOGIN\n");
+            break;
         case LOGOUT:
+            printf("INI LOGOUT\n");
+            break;
         case QUIT:
         case PROFILE:
         case POST:
-        case VIEW_POST:
         case DELETE_POST:
         case CREATE_SUBGRODDIT:
         case VIEW_SUBGRODDIT:
-        case COMMENT:
-        case DELETE_COMMENT:
         case UPVOTE_POST:
         case DOWNVOTE_POST:
         case UNDOVOTE_POST:
@@ -60,7 +72,7 @@ void InputCommand() {
         case LOAD:
         case INVALID:
             {
-                printf("Command tidak valid sama sekali!\n\n");
+                printf("Command tidak valid sama sekali!\n");
                 break;
             }
     }

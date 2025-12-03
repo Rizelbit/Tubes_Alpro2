@@ -29,7 +29,7 @@ void DeallocSuccNode(AdrSuccNode p) {
 }
 
 void CreateGraph(int x, Graph *g) {
-    AdrNode p = newGraphNode(x);
+    AdrNode p;
     g->first = p;
 }
 
@@ -56,7 +56,7 @@ AdrSuccNode SearchEdge(Graph g, int prec, int succ) {
 }
 
 void InsertNode(Graph *g, int x, AdrNode *pn) {
-    AdrNode newN = newGraphNode(x);
+    AdrNode newN;
     *pn = newN;
 
     if (newN == NIL) return;
