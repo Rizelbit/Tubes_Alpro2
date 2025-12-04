@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include "load.h"
-#include "../adt/post/post.h"
+#include "../../adt/post/post.h"
 
 static void ConcatPath(char *buffer, char *folder, char *filename) {
     int i = 0, j = 0;
@@ -166,65 +166,52 @@ static void LoadComments(char *path, ListManager *PM, ListKomentar *LK) {
 
     int commentsLoaded = 0;
     while (!EOP) {
-        ADVWORD_CSV();
+        ADVWORD_CSV(); 
         if (EndWord) break;
+        int cid = WordToInt(currentWord);
+        
+        ADVWORD_CSV(); 
+        char *pid = WordToString(currentWord);
+        
+        ADVWORD_CSV(); 
+        char *aid = WordToString(currentWord);
+        
+        ADVWORD_CSV(); 
+        int parent_id = WordToInt(currentWord);
+        if (parent_id < 0) parent_id = -1;
 
+        ADVWORD_CSV(); 
+        char *content = WordToString(currentWord);
+        
+        ADVWORD_CSV(); 
+        int up = WordToInt(currentWord);
+        
+        ADVWORD_CSV(); 
+        int down = WordToInt(currentWord);
+        
         Comment c;
-        char *tempStr;
-
-        // 1. Comment ID
-        c.comment_id = WordToInt(currentWord);
-        
-        // 2. Post ID
-        ADVWORD_CSV();
-        tempStr = WordToString(currentWord);
-        StrCpy(c.post_id, tempStr, POST_ID_MAX_LEN);
-        free(tempStr);
-        
-        // 3. Author ID
-        ADVWORD_CSV();
-        tempStr = WordToString(currentWord);
-        StrCpy(c.author_id, tempStr, POST_AUTHOR_ID_MAX_LEN);
-        free(tempStr);
-
-        // 4. Parent Comment ID
-        ADVWORD_CSV();
-        int val = WordToInt(currentWord);
-        if (val < 0) {
-            val = -1;
-        }
-        c.parent_comment_id = val;
-
-        // 5. Content
-        ADVWORD_CSV();
-        tempStr = WordToString(currentWord);
-        StrCpy(c.content, tempStr, COMMENT_CONTENT_MAX_LEN);
-        free(tempStr);
-
-        // 6. Upvotes
-        ADVWORD_CSV();
-        c.upvotes = WordToInt(currentWord);
-
-        // 7. Downvotes
-        ADVWORD_CSV();
-        c.downvotes = WordToInt(currentWord);
+        CommentCreate(&c, cid, pid, aid, parent_id, content, up, down, Now());
         
         InsertLastKomentar(LK, c); 
         
         CommentTree *targetTreePtr = ListManagerGetTreePointer(PM, c.post_id);
         
         if (targetTreePtr != NULL) {
-            if (c.parent_comment_id == ID_COMMENT_LEVEL_1) {
+            if (c.parent_comment_id == -1) {
                 AddTopLevelComment(targetTreePtr, c);
             } else {
                 AddReplyToComment(*targetTreePtr, c.parent_comment_id, c);
             }
-        } 
-        else {
-            printf("Warning: Post ID %s tidak ditemukan di Comment Manager. Komentar ID %d tidak dimuat ke Tree.\n", c.post_id, c.comment_id);
+        } else {
+            printf("Post ID %s tidak ditemukan untuk komentar ID %d.\n", c.post_id, c.comment_id);
         }
         
         commentsLoaded++;
+        
+        // Bersihkan memori string sementara
+        free(pid); 
+        free(aid); 
+        free(content);
     }
     printf("Berhasil memuat %d komentar dari %s\n", commentsLoaded, path);
 }

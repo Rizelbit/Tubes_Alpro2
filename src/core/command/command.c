@@ -64,6 +64,29 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *c
         case PROFILE:
             HandleProfileCommand(LU, LS, LK, SG, currUser);
             break;
+        case SAVE:
+            {
+                printf("Masukkan nama folder penyimpanan: ");
+                STARTWORD();
+                char *folderName = WordToString(currentWord);
+                Save(folderName, *LU, *LS, *LK, *SG);
+                free(folderName);
+            }
+            break;
+
+        case LOAD:
+            {
+                if (currUser != NULL) {
+                    printf("Anda harus keluar (LOGOUT) terlebih dahulu untuk melakukan LOAD.\n");
+                } else {
+                    printf("Masukkan nama folder yang hendak dimuat: ");
+                    STARTWORD();
+                    char *folderName = WordToString(currentWord);
+                    Load(folderName, LU, LS, LK, PM, SG);
+                    free(folderName);
+                }
+            }
+            break;
         case CREATE_SUBGRODDIT:
         case VIEW_SUBGRODDIT:
         case UPVOTE_POST:
@@ -76,8 +99,6 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *c
         case UNFOLLOW:
         case FOLLOWERS:
         case FOLLOWING:
-        case SAVE:
-        case LOAD:
         case INVALID:
             {
                 printf("Command tidak valid sama sekali!\n");

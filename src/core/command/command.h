@@ -3,7 +3,8 @@
 #ifndef COMMAND_H
 #define COMMAND_H
 
-#include "../load.h"
+#include "../load/load.h"
+#include "../save/save.h"
 #include "../../main.h"
 #include "../comment_handler/comment_handler.h"
 #include "../post_handler/post_handler.h"
