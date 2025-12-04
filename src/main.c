@@ -14,12 +14,14 @@ int main() {
     CreateListKomentar(&daftarKomentar);
     ListManager commentManager = ListManagerCreate();
     User *currentUser = NULL;
+    SocialGraph daftarSosial;
+    CreateSocialGraph(&daftarSosial);
 
     printf("================================================================\n");
     printf(" TEST LOADER CONFIGURATION \n");
     printf("================================================================\n");
 
-    Load("test/sample-data-spek", &daftarUser, &daftarSubgroddit, &daftarKomentar, &commentManager);
+    Load("test/sample-data-spek", &daftarUser, &daftarSubgroddit, &daftarKomentar, &commentManager, &daftarSosial);
 
     printf("\n================================================================\n");
     printf(" VERIFIKASI DATA USER \n");
@@ -94,7 +96,7 @@ int main() {
 
     while(1) {
         printf(">> ");
-        InputCommand(&daftarSubgroddit, &commentManager, &daftarKomentar, currentUser);
+        InputCommand(&daftarSubgroddit, &commentManager, &daftarKomentar, currentUser, &daftarUser, &daftarSosial);
     }
 
     return 0;

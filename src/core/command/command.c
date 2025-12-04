@@ -28,7 +28,7 @@ command_state FindState(Word command) {
     return INVALID;
 }
 
-void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *currUser) {
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *currUser, ListUser *LU, SocialGraph *SG) {
     STARTWORD();
     command_state now_command = FindState(currentWord);
 
@@ -62,6 +62,8 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *c
             exit(0);
             break;
         case PROFILE:
+            HandleProfileCommand(LU, LS, LK, SG, currUser);
+            break;
         case CREATE_SUBGRODDIT:
         case VIEW_SUBGRODDIT:
         case UPVOTE_POST:

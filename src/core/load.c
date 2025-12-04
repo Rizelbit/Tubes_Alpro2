@@ -229,7 +229,52 @@ static void LoadComments(char *path, ListManager *PM, ListKomentar *LK) {
     printf("Berhasil memuat %d komentar dari %s\n", commentsLoaded, path);
 }
 
-void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager ) {
+static void LoadSocial(char *path, SocialGraph *G, ListUser *users) {
+    START_FILE(path);
+
+    if (EOP) {
+        printf("File social.csv tidak ditemukan atau kosong di %s.\n", path);
+        return;
+    }
+
+    while (currentChar != '\n' && !EOP) ADV_FILE();
+    ADV_FILE();
+
+    int count = 0;
+
+    while (!EOP) {
+        ADVWORD_CSV();
+        if (EndWord) break;
+
+        char *follower = WordToString(currentWord);
+
+        ADVWORD_CSV();
+        char *following = WordToString(currentWord);
+        User *uFollower = ListUserGetPointer(users, follower);
+        User *uFollowing = ListUserGetPointer(users, following);
+
+        if (uFollower == NULL || uFollowing == NULL) {
+            printf("Warning: Relasi follow (%s -> %s) dilewati karena user tidak ditemukan.\n",
+                   follower, following);
+        } else {
+            PtrSocialNode nFollow = FindUserNode(*G, follower);
+            if (nFollow == NULL) AddUserNode(G, uFollower);
+
+            PtrSocialNode nFollowing = FindUserNode(*G, following);
+            if (nFollowing == NULL) AddUserNode(G, uFollowing);
+
+            FollowUserNode(G, follower, following);
+            count++;
+        }
+
+        free(follower);
+        free(following);
+    }
+
+    printf("Berhasil memuat %d hubungan sosial dari %s\n", count, path);
+}
+
+void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager,SocialGraph *social) {
     char path[512];
 
     ConcatPath(path, folderName, "user.csv");
@@ -244,5 +289,8 @@ void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKo
     ConcatPath(path, folderName, "comment.csv");
     LoadComments(path, manager, komentar);
     
+    ConcatPath(path, folderName, "social.csv");
+    LoadSocial(path, social, users);
+
     printf("Proses Load selesai!\n");
 }

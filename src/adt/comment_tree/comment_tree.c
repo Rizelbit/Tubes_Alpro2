@@ -156,7 +156,7 @@ void DisplayCommentRecursive(CommentTree T, int level, ListKomentar L) {
         PrintIndentation(level);
         printf("[%d] (%s) %s\n", c.comment_id, c.author_id, c.content);
         PrintIndentation(level);
-        printf("%d upvotes | %d downvotes\n", c.upvotes, c.downvotes);
+        printf("%d upvotes ↑  | %d downvotes ↓\n", c.upvotes, c.downvotes);
     } else {
         PrintIndentation(level);
         printf("[ID:%d] (data tidak ditemukan)\n", T->comment_id);
