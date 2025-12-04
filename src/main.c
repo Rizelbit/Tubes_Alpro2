@@ -13,6 +13,7 @@ int main() {
     ListKomentar daftarKomentar;
     CreateListKomentar(&daftarKomentar);
     ListManager commentManager = ListManagerCreate();
+    User *currentUser = NULL;
 
     printf("================================================================\n");
     printf(" TEST LOADER CONFIGURATION \n");
@@ -31,11 +32,10 @@ int main() {
         ListUserPrint(daftarUser);
         printf("\n");
 
-        ElTypeUser firstUser = ListUserFront(daftarUser);
-        printf("\n[Check Data User Pertama]\n");
-        printf("ID       : %s\n", firstUser.user_id);
-        printf("Username : %s\n", firstUser.username);
-        printf("Karma    : %d\n", firstUser.karma);
+        // Set user pertama sebagai current user untuk testing
+        currentUser = &daftarUser.front->info;
+        printf("\n[Login Otomatis]\n");
+        printf("User: %s (ID: %s)\n", currentUser->username, currentUser->user_id);
     } else {
         printf("GAGAL: List User Kosong.\n");
     }
@@ -89,16 +89,12 @@ int main() {
     }
 
     printf("\n================================================================\n");
-    printf(" TEST SELESAI \n");
+    printf(" SYSTEM READY \n");
     printf("================================================================\n");
-
-    /*
-    Masukkan printah
-    */
 
     while(1) {
         printf(">> ");
-        InputCommand(&daftarSubgroddit.front->info.posts, &daftarKomentar, &commentManager);
+        InputCommand(&daftarSubgroddit, &commentManager, &daftarKomentar, currentUser);
     }
 
     return 0;

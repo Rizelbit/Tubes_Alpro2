@@ -28,20 +28,19 @@ command_state FindState(Word command) {
     return INVALID;
 }
 
-void InputCommand(ListPost *LP, ListKomentar *LK, ListManager *PM) {
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *currUser) {
     STARTWORD();
-
     command_state now_command = FindState(currentWord);
 
     switch (now_command) {
         case VIEW_POST:
-            HandleViewPostCommand(LP, *LK, PM);
+            HandleViewPost(*LS, *PM, *LK);
             break;
         case COMMENT:
-            CommentCommand(LP, LK, PM);
+            CommentCommand(LS, LK, PM, currUser);
             break;
         case DELETE_COMMENT:
-            DeleteCommentCommand(LP, LK, PM);
+            DeleteCommentCommand(LS, LK, PM, currUser);
             break;
         case REGISTER:
             printf("INI REGISTER\n");
@@ -52,10 +51,17 @@ void InputCommand(ListPost *LP, ListKomentar *LK, ListManager *PM) {
         case LOGOUT:
             printf("INI LOGOUT\n");
             break;
-        case QUIT:
-        case PROFILE:
         case POST:
+            HandlePost(LS, PM, currUser);
+            break;
         case DELETE_POST:
+            HandleDeletePost(LS, PM, currUser);
+            break;
+        case QUIT:
+            printf("Bye bye!\n");
+            exit(0);
+            break;
+        case PROFILE:
         case CREATE_SUBGRODDIT:
         case VIEW_SUBGRODDIT:
         case UPVOTE_POST:

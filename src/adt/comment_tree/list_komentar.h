@@ -42,4 +42,7 @@ int GetNewCommentID(ListKomentar L);
 int LengthListKomentar(ListKomentar L);
 /* Mengirimkan banyaknya elemen list; mengirimkan 0 jika list kosong */
 
+void DeleteKomentarID(ListKomentar *L, int comment_id);
+/* Menghapus node komentar berdasarkan ID dari list linear */
+
 #endif

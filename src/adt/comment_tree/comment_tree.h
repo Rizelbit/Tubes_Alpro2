@@ -30,6 +30,9 @@ void AddTopLevelComment(CommentTree *T, Comment C);
 void AddReplyToComment(CommentTree T, int parent_id, Comment C);
 void DeleteComment(CommentTree *T, int comment_id);
 
+/* Mengumpulkan semua ID dalam subtree ke dalam buffer array */
+void CollectSubtreeIDs(CommentTree T, int *buffer, int *count);
+
 /* Display & Statistik */
 void DisplayCommentTree(CommentTree T, ListKomentar L);
 

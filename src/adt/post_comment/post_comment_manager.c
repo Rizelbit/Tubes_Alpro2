@@ -74,3 +74,35 @@ CommentTree *ListManagerGetTreePointer(ListManager *list, char *post_id_val) {
     }
     return NULL;
 }
+
+void ListManagerDelete(ListManager *list, char *post_id_val) {
+    if (list->front == NULL) return;
+
+    NodeManager *curr = list->front;
+
+    while (curr != NULL) {
+        if (isStrEqual(curr->post_id, post_id_val)) {
+            DeallocCommentTree(&(curr->tree));
+
+            if (curr == list->front) {
+                list->front = curr->next;
+                if (list->front != NULL) {
+                    list->front->prev = NULL;
+                } else {
+                    list->back == NULL;
+                }
+            } else if (curr = list->back) {
+                list->back = curr->prev;
+                list->back->prev = NULL;
+            } else {
+                curr->prev->next = curr->next;
+                curr->next->prev = curr->prev;
+            }
+
+            free(curr);
+            list->length--;
+            return;
+        }
+        curr = curr->next;
+    }
+}

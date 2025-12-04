@@ -1,9 +1,9 @@
 #ifndef COMMENT_H
 #define COMMENT_H
 #include <stdio.h>
-#include "adt/boolean.h"
-#include "adt/waktu/waktu.h"
-#include "adt/mesin_kata/mesinkata.h"
+#include "../boolean.h"
+#include "../waktu/waktu.h"
+#include "../mesin_kata/mesinkata.h"
 
 #define POST_ID_MAX_LEN 16
 #define COMMENT_AUTHOR_ID_MAX_LEN 16

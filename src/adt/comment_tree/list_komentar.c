@@ -71,3 +71,24 @@ int LengthListKomentar(ListKomentar L) {
     }
     return count;
 }
+
+void DeleteKomentarID(ListKomentar *L, int comment_id) {
+    if (*L == NULL) return;
+
+    AddressKomentar P = *L;
+    AddressKomentar Prev = NULL;
+
+    while (P != NULL) {
+        if (P->info.comment_id == comment_id) {
+            if (Prev == NULL) {
+                *L = P->next;
+            } else {
+                Prev->next = P->next;
+            }
+            free(P);
+            return;
+        }
+        Prev = P;
+        P = P->next;
+    }
+}

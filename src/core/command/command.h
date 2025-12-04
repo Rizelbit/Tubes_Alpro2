@@ -3,9 +3,10 @@
 #ifndef COMMAND_H
 #define COMMAND_H
 
-#include "core/load.h"
-#include "main.h"
+#include "../load.h"
+#include "../../main.h"
 #include "../comment_handler/comment_handler.h"
+#include "../post_handler/post_handler.h"
 
 typedef enum {
     REGISTER,
@@ -37,6 +38,6 @@ typedef enum {
 
 command_state FindState(Word perintah);
 
-void InputCommand(ListPost *LP, ListKomentar *LK, ListManager *PM);
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *currentUser);
 
 #endif

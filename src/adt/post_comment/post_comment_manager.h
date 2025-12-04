@@ -42,4 +42,8 @@ NodeManager *ListManagerFindNode(ListManager list, char *post_id_val);
 CommentTree *ListManagerGetTreePointer(ListManager *list, char *post_id_val);
 /* Mengembalikan pointer ke CommentTree di dalam NodeManager untuk dimodifikasi */
 
+/* *************** OPERASI PENGHAPUSAN *************** */
+void ListManagerDelete(ListManager *list, char *post_id_val);
+/* Menghapus NodeManager berdasarkan POST ID dan mendealokasi CommentTree di dalamnya */
+
 #endif

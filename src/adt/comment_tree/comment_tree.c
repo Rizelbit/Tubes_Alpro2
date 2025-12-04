@@ -181,3 +181,22 @@ int GetTotalComments(CommentTree T) {
 
     return 1 + GetTotalComments(T->first_child) + GetTotalComments(T->next_sibling);
 }
+
+static void collectRecursive(CommentTree T, int *buffer, int *count) {
+    if (T == NULL) return;
+
+    buffer[*count] = T->comment_id;
+    (*count)++;
+
+    collectRecursive(T->first_child, buffer, count);
+    collectRecursive(T->next_sibling, buffer, count);
+}
+
+void CollectSubtreeIDs(CommentTree T, int *buffer, int *count) {
+    if (T == NULL) return;
+
+    buffer[*count] = T->comment_id;
+    (*count)++;
+
+    collectRecursive(T->first_child, buffer, count);
+}

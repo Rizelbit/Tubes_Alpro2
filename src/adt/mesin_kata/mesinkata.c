@@ -193,3 +193,20 @@ char* WordToString(Word w) {
     str[i] = '\0';
     return str;
 }
+
+void ReadLongString(char *output, int maxLen) {
+    int i = 0;
+
+    START();
+    IgnoreBlanks();
+
+    while (currentChar != MARK && !EOP) {
+        if (i < maxLen - 1) {
+            output[i] = currentChar;
+            i++;
+        }
+        ADV();
+    }
+
+    output[i] = '\0';
+}
