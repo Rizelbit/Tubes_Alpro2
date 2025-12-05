@@ -4,6 +4,7 @@
 #include "../mesin_kata/mesinkata.h"
 #include "../list_berkait/linked_list_post.h"
 #include "../list_berkait/linked_list_subgroddit.h"
+#include "../user/user.h"
 
 #define MAX_SUBGRODDIT_ID 5
 #define MAX_SUBGRODDIT_NAME_LEN 256
@@ -16,15 +17,15 @@ typedef struct{
 
 Subgroddit CreateSubgroddit(const char* subgroddit_id, const char* name, ListPost posts);
 
-void CommandCreateSubgroddit(const char* name);
+void CreateSubgrodditCommand(const char* name);
 
-void CommandViewSubgroddit(const char* name, const char* mode, const char* order);
+void ViewSubgrodditCommand(const char* name, const char* mode, const char* order);
 
 Subgroddit* SearchSubgrodditName(const char* name, ListSubgroddit list);
 
 ListPost SortListPost(ListPost posts, const char* mode, const char* order);
 
-boolean IsSubgrodditExist(const char* name);
+boolean IsSubgrodditExist(const char* name, ListSubgroddit list);
 
 
 #endif
