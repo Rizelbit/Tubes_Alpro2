@@ -45,4 +45,13 @@ int LengthListKomentar(ListKomentar L);
 void DeleteKomentarID(ListKomentar *L, int comment_id);
 /* Menghapus node komentar berdasarkan ID dari list linear */
 
+void SetListKomentar(ListKomentar L, int idx, Comment val);
+/* I.S. L terdefinisi, idx indeks yang valid dalam list */
+/* F.S. Elemen list pada indeks ke-idx diupdate nilainya menjadi val */
+
+int GetIdxComment(ListKomentar L, int comment_id);
+/* Mencari indeks elemen list yang memiliki comment_id tertentu */
+/* Mengembalikan indeks elemen (mulai dari 0) jika ditemukan */
+/* Mengembalikan IDX_UNDEF jika tidak ditemukan */
+
 #endif

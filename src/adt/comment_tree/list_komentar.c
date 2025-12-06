@@ -92,3 +92,31 @@ void DeleteKomentarID(ListKomentar *L, int comment_id) {
         P = P->next;
     }
 }
+
+void SetListKomentar(ListKomentar L, int idx, Comment val) {
+    AddressKomentar P = L;
+    int currentIdx = 0;
+
+    while (P != NULL) {
+        if (currentIdx == idx) {
+            P->info = val;
+            return;
+        }
+        P = P->next;
+        currentIdx++;
+    }
+}
+
+int GetIdxComment(ListKomentar L, int comment_id) {
+    AddressKomentar P = L;
+    int idx = 0;
+
+    while (P != NULL) {
+        if (P->info.comment_id == comment_id) {
+            return idx;
+        }
+        P = P->next;
+        idx++;
+    }
+    return -1;
+}
