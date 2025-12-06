@@ -17,9 +17,9 @@ UserVoteAddressComment CreateVotedUserComment (User *user, int value){
 CommentVoting CreateVoteComment (char* author_id, int id_comment){
     CommentVoting new_vote;
 
-    StrCpy(author_id,new_vote.author_id,MAX_USERNAME_LEN);
-    new_vote.id_comment=id_comment;
-    new_vote.voters=NULL;
+    StrCpy(new_vote.author_id, author_id, MAX_USERNAME_LEN);
+    new_vote.id_comment = id_comment;
+    new_vote.voters = NULL;
 
     return new_vote;
 }
@@ -56,7 +56,7 @@ void upvoteComment (CommentVoting *vote, User *user, ListUser L, ListKomentar C)
     }
 
     if (!HasUserVotedComment(*vote, user)){
-        UserVoteAddressComment voted_user=CreateVotedUser(user,1);
+        UserVoteAddressComment voted_user=CreateVotedUserComment(user,1);
         if (voted_user==NULL) {
             return;
         }
@@ -115,7 +115,7 @@ void downvoteComment (CommentVoting *vote, User *user, ListUser L, ListKomentar 
     }
 
     if (!HasUserVotedComment(*vote, user)){
-        UserVoteAddressComment voted_user=CreateVotedUser(user,-1);
+        UserVoteAddressComment voted_user=CreateVotedUserComment(user,-1);
         if (voted_user == NULL) {
             return;
         }
