@@ -16,7 +16,6 @@ typedef struct {
     char post_id[POST_ID_MAX_LEN];
     char author_id[COMMENT_AUTHOR_ID_MAX_LEN];
     int parent_comment_id;
-    int idx;
     char content[COMMENT_CONTENT_MAX_LEN];
     int upvotes;
     int downvotes;
@@ -25,6 +24,6 @@ typedef struct {
     Post* post;
 } Comment;
 
-void CommentCreate (Comment *c,int comment_id, char *post_id, char *author_id, int parent_comment_id, int idx, char *content, int upvotes, int downvotes, Waktu created_at, User *user, Post *post); 
+void CommentCreate (Comment *c,int comment_id, char *post_id, char *author_id, int parent_comment_id, char *content, int upvotes, int downvotes, Waktu created_at, User *user, Post *post); 
 
 #endif
