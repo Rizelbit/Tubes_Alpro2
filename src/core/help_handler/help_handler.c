@@ -37,10 +37,10 @@ void HandleHelpCommand(User *currentUser) {
         printf("  DELETE_COMMENT <PID> <CID>                      -> Menghapus komentar milik Anda.\n");
         printf("  UPVOTE_POST <PID>                               -> Memberikan upvote pada post.\n");
         printf("  DOWNVOTE_POST <PID>                             -> Memberikan downvote pada post.\n");
-        printf("  UNDOVOTE_POST <PID>                             -> Melakukan undovote pada post.\n");
+        printf("  UNDO_VOTE_POST <PID>                             -> Melakukan undovote pada post.\n");
         printf("  UPVOTE_COMMENT <PID> <CID>                      -> Memberikan upvote pada comment.\n");
         printf("  DOWNVOTE_COMMENT <PID> <CID>                    -> Memberikan downvote pada comment.\n");
-        printf("  UNDOVOTE_COMMENT <PID> <CID>                    -> Melakukan undovote pada comment.\n\n");
+        printf("  UNDO_VOTE_COMMENT <PID> <CID>                    -> Melakukan undovote pada comment.\n\n");
         
         
         printf("[SOSIAL]\n");
