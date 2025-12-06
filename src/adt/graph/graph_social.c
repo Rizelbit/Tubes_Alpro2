@@ -1,4 +1,4 @@
-#include "graph_social.h"
+#include "adt/graph/graph_social.h"
 #include <stdlib.h>
 #include <string.h>
 

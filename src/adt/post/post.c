@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "post.h"
+#include "adt/post/post.h"
 
 void CreatePost(Post *p,
                 char *post_id,
