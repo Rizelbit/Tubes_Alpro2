@@ -1,7 +1,7 @@
 #include "subgroddit_handler.h"
 
 
-void CreateSubgrodditCommand(ListSubgroddit* LS, const char* name){
+void CreateSubgrodditCommand(ListSubgroddit* LS, char* name){
     if (name[0] == '\0' || name[1] == '\0'){
         printf("Nama subgroddit minimal harus mengandung 'r/'!\n");
         return;
@@ -17,14 +17,14 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, const char* name){
         return;
     }
 
-    char subgrodditID[MAX_SUBGRODDIT_ID] = GenerateNextSubgrodditID(*LS);
+    char* subgrodditID = GenerateNextSubgrodditID(*LS);
     CreateSubgroddit(subgrodditID, name);
     printf("Subgroddit r/algorithms berhasil dibuat!\n");
     printf("Kamu dapat mulai membuat post di dalamnya dengan perintah POST.\n");
 }
 
 
-void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, const char* mode, const char* order){
+void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mode, char* order){
     Subgroddit* sg = SearchSubgrodditName(name, LS);
     const char *arrowDisplay;
     if (sg == NULL){
@@ -34,7 +34,7 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, con
 
     ListPost posts = sg->posts;
     if (isStrEqual(order, "INCR")){
-        arrowDisplay = "↑";
+        arrowDisplay = '^';
         if (isStrEqual(mode, "HOT")){
 
         }
@@ -47,7 +47,7 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, con
         }
     }
     else if (isStrEqual(order, "DECR")){
-        arrowDisplay = "↓";
+        arrowDisplay = 'v';
         if (isStrEqual(mode, "HOT")){
 
         }
@@ -64,15 +64,15 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, con
         return;
     }
     printf("═════════════════════════════════════════\n");
-    printf("🔥  Subgroddit: %s (sorted by %s %c)\n", name, mode, arrowDisplay);
+    printf("Subgroddit: %s (sorted by %s %c)\n", name, mode, arrowDisplay);
     printf("═════════════════════════════════════════\n");
 
 
     ListPost sortedPosts = SortListPost(posts, mode, order);
     for (int i = 1; i <= sortedPosts.length; i++){
         Post post = sortedPosts.front->info;
-        char authorName[MAX_USERNAME_LEN] = FindUsernameById(LU, post.author_id);
-        printf("%d. [%s] %s (%d↑ / %d↓) - oleh %s\n", i, post.post_id, post.title, post.upvotes, post.downvotes, authorName);
+        char* authorName = FindUsernameById(LU, post.author_id);
+        printf("%d. [%s] %s (%d^ / %dv) - oleh %s\n", i, post.post_id, post.title, post.upvotes, post.downvotes, authorName);
     }
 
     printf("═════════════════════════════════════════\n\n");
@@ -118,7 +118,7 @@ void HandleViewSubgrodditCommand(ListSubgroddit* LS, ListUser* LU){
 
 //Fungsi Helper
 
-Subgroddit* SearchSubgrodditName(const char* name, ListSubgroddit LS){
+Subgroddit* SearchSubgrodditName(char* name, ListSubgroddit LS){
     NodeSubgroddit* p = LS.front;
     while (p != NULL){
         if (isStrEqual(p->info.name, name)){
@@ -147,7 +147,7 @@ char* FindUsernameById(ListUser LU, char* targetid){
     return "Username Not Found";
 }
 
-ListPost SortListPost(ListPost posts, const char* mode, const char* order){
+ListPost SortListPost(ListPost posts, char* mode, char* order){
     //Membuat ListPost yang telah di sort menggunakan bubble sort
     ListPost newPosts = ListPostCreate();
     NodePost* p = posts.front;
@@ -218,8 +218,9 @@ ListPost SortListPost(ListPost posts, const char* mode, const char* order){
             lptr = ptr;
         } while (swapped);
     }
+    return newPosts;
 }
 
-boolean IsSubgrodditExist(const char* name, ListSubgroddit LS){
+boolean IsSubgrodditExist(char* name, ListSubgroddit LS){
     return (SearchSubgrodditName(name, LS) != NULL);
 }
