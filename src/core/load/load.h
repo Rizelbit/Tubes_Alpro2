@@ -8,6 +8,7 @@
 #include "../../adt/comment_tree/list_komentar.h"
 #include "../../adt/comment_tree/comment_tree.h"
 #include "../../adt/graph/graph_social.h"
+#include "../../adt/comment/comment.h"
 
 void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager, SocialGraph *social);
 
