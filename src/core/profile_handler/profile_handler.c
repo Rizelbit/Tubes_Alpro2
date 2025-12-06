@@ -127,6 +127,11 @@ static void GetLatestUserPosts(ListSubgroddit *LS, char *author_id, Post out[3],
 
 /* IMPLEMENTASI PROFILE */
 void HandleProfileCommand(ListUser *LU, ListSubgroddit *LS, ListKomentar *LK, SocialGraph *SG, User *currentUser) {
+    if (currentUser == NULL){
+        printf("Peringatan: Silahkan Login terlebih dahulu\n");
+        return;
+    }
+
     ADVWORD();
     if (EndWord) {
         printf("Peringatan: Masukkan username target. Contoh: PROFILE alice\n");

@@ -26,8 +26,9 @@ static void print_csv_field(FILE *f, char *str, int *counter) {
 
     boolean needQuote = false;
     int i = 0;
+    
     while (str[i] != '\0') {
-        if (str[i] == ',' || str[i] == '\n' || str[i] == '"') {
+        if (str[i] == ',' || str[i] == '"') {
             needQuote = true;
             break;
         }
@@ -41,12 +42,25 @@ static void print_csv_field(FILE *f, char *str, int *counter) {
             if (str[i] == '"') {
                 write_char(f, '"', counter);
             }
-            write_char(f, str[i], counter);
+            
+            if (str[i] == '\n') {
+                write_char(f, ' ', counter); 
+            } else {
+                write_char(f, str[i], counter);
+            }
             i++;
         }
         write_char(f, '"', counter);
     } else {
-        write_secure_string(f, str, counter);
+        i = 0;
+        while (str[i] != '\0') {
+            if (str[i] == '\n') {
+                write_char(f, ' ', counter);
+            } else {
+                write_char(f, str[i], counter);
+            }
+            i++;
+        }
     }
 }
 

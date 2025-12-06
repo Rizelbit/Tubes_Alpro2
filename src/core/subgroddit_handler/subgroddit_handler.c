@@ -79,7 +79,7 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, char* name){
 
 void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mode, char* order){
     Subgroddit* sg = SearchSubgrodditName(name, LS);
-    char arrowDisplay; // Diganti char biasa, bukan const char*
+    char arrowDisplay;
 
     if (sg == NULL){
         printf("Subgroddit %s belum ditemukan!\n", name);
@@ -90,11 +90,9 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
     // Validasi Order
     boolean isIncr = false;
     if (isStrEqual(order, "INCR")){
-        arrowDisplay = '^';
         isIncr = true;
     }
     else if (isStrEqual(order, "DECR")){
-        arrowDisplay = 'v';
         isIncr = false;
     }
     else{
@@ -108,9 +106,16 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
         return;
     }
 
-    printf("═════════════════════════════════════════\n");
-    printf("Subgroddit: %s (sorted by %s %c)\n", name, mode, arrowDisplay);
-    printf("═════════════════════════════════════════\n");
+    if (isIncr){
+        printf("═════════════════════════════════════════\n");
+        printf("Subgroddit: %s (sorted by %s ↑)\n", name, mode);
+        printf("═════════════════════════════════════════\n");
+    }
+    else{
+        printf("═════════════════════════════════════════\n");
+        printf("Subgroddit: %s (sorted by %s ↓)\n", name, mode);
+        printf("═════════════════════════════════════════\n");
+    }
 
     ListPost posts = sg->posts;
     if (ListPostIsEmpty(posts)){
@@ -126,15 +131,20 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
             char* authorName = FindUsernameById(LU, post.author_id);
             
             // Format Print
-            printf("%d. [%s] %s (%d^ / %dv) - oleh %s\n", 
-                   i, post.post_id, post.title, post.upvotes, post.downvotes, authorName);
-            
-            curr = curr->next;
+            if (isStrEqual(mode, "HOT")){
+                printf("%d. [%s] %s (%d↑ / %d↓) - oleh %s\n", 
+                    i, post.post_id, post.title, post.upvotes, post.downvotes, authorName);          
+            }
+            else{
+                char postTime[16];
+                WaktuToString(post.created_at, postTime);
+                printf("%d. [%s] %s (%s) - oleh %s\n", 
+                    i, post.post_id, post.title, postTime, authorName);  
+            }
             i++;
+            curr = curr->next;
+
         }
-        
-        // Bersihkan list temporary hasil sort agar tidak memory leak
-        // ListPostFree(&sortedPosts); // Uncomment jika fungsi Free tersedia dan aman
     }
 
     printf("═════════════════════════════════════════\n\n");
@@ -143,7 +153,12 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
 
 /* ================= HANDLERS ================= */
 
-void HandleCreateSubgrodditCommand(ListSubgroddit* LS){
+void HandleCreateSubgrodditCommand(ListSubgroddit* LS, User *currUser){
+    if (currUser == NULL) {
+        printf("Peringatan: Silahkan Login terlebih dahulu\n");
+        return;
+    }
+
     ADVWORD();
     if (EndWord) {
         printf("Peringatan: Masukkan nama subgroddit. Contoh: CREATE_SUBGRODDIT r/algorithms\n");
@@ -155,7 +170,12 @@ void HandleCreateSubgrodditCommand(ListSubgroddit* LS){
     free(subgrodditName); // Jangan lupa free hasil WordToString
 }
 
-void HandleViewSubgrodditCommand(ListSubgroddit* LS, ListUser* LU){
+void HandleViewSubgrodditCommand(ListSubgroddit* LS, ListUser* LU, User *currUser){
+    if (currUser == NULL) {
+        printf("Peringatan: Silahkan Login terlebih dahulu\n");
+        return;
+    }
+
     ADVWORD();
     if (EndWord) {
         printf("Gagal: Nama subgroddit belum dimasukkan.\n");

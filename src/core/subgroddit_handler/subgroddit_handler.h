@@ -9,9 +9,9 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, char* name);
 
 void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mode, char* order);
 
-void HandleCreateSubgrodditCommand(ListSubgroddit* LS);
+void HandleCreateSubgrodditCommand(ListSubgroddit* LS, User *currUser);
 
-void HandleViewSubgrodditCommand(ListSubgroddit* LS, ListUser* LU);
+void HandleViewSubgrodditCommand(ListSubgroddit* LS, ListUser* LU, User *currUser);
 
 Subgroddit* SearchSubgrodditName(char* name, ListSubgroddit LS);
 

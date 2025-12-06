@@ -105,10 +105,10 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVot
             }
             break;
         case CREATE_SUBGRODDIT:
-            HandleCreateSubgrodditCommand(LS);
+            HandleCreateSubgrodditCommand(LS, *currUser);
             break;
         case VIEW_SUBGRODDIT:
-            HandleViewSubgrodditCommand(LS, LU);
+            HandleViewSubgrodditCommand(LS, LU, *currUser);
             break;
         case UPVOTE_POST:
             HandleUpvotePost(LS, LV, LU, *currUser);
