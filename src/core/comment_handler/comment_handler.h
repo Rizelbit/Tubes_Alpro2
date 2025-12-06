@@ -18,6 +18,6 @@ void CommentCommand(ListSubgroddit *LS, ListKomentar *LK, ListManager *PM, User 
  * Menangani perintah DELETE_COMMENT <POST_ID> <COMMENT_ID>
  * Mencari Post, lalu menghapus komentar jika user adalah pemiliknya.
  */
-void DeleteCommentCommand(ListSubgroddit *LS, ListKomentar *LK, ListManager *PM, User *currentUser);
+void DeleteCommentCommand(ListSubgroddit *LS, ListKomentar *LK, ListManager *PM, ListUser *LU, User *currentUser);
 
 #endif

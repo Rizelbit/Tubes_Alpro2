@@ -52,7 +52,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVot
             CommentCommand(LS, LK, PM, *currUser);
             break;
         case DELETE_COMMENT:
-            DeleteCommentCommand(LS, LK, PM, *currUser);
+            DeleteCommentCommand(LS, LK, PM, LU, *currUser);
             break;
         case REGISTER:
             RegisterUser(LU);
@@ -72,7 +72,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVot
             HandlePost(LS, PM, *currUser);
             break;
         case DELETE_POST:
-            HandleDeletePost(LS, PM, *currUser);
+            HandleDeletePost(LS, PM, LK, LU, *currUser);
             break;
         case QUIT:
             printf("Bye bye!\n");

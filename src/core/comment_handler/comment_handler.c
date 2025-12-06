@@ -76,11 +76,9 @@ void CommentCommand(ListSubgroddit *LS, ListKomentar *LK, ListManager *PM, User 
 
     if (parent_id == -1) {
         AddTopLevelComment(T, C);
-        printf("Komentar berhasil ditambahkan ke post %s.\n", post_id);
     } else {
         if (SearchComment(*T, parent_id) != NULL) {
             AddReplyToComment(*T, parent_id, C);
-            printf("Balasan berhasil ditambahkan ke komentar #%d.\n", parent_id);
         } else {
             printf("Gagal: Komentar induk ID %d tidak ditemukan di post ini.\n", parent_id);
         }
@@ -91,7 +89,7 @@ void CommentCommand(ListSubgroddit *LS, ListKomentar *LK, ListManager *PM, User 
     free(post_id);
 }
 
-void DeleteCommentCommand(ListSubgroddit *LS, ListKomentar *LK, ListManager *PM, User *currUser) {
+void DeleteCommentCommand(ListSubgroddit *LS, ListKomentar *LK, ListManager *PM, ListUser *LU, User *currUser) {
     if (currUser == NULL) {
         printf("Anda harus login untuk menghapus komentar.\n");
         return;
@@ -134,27 +132,46 @@ void DeleteCommentCommand(ListSubgroddit *LS, ListKomentar *LK, ListManager *PM,
     CommentTree targetNode = SearchComment(*T, comment_id);
 
     if (targetNode != NULL) {
+        /* 1. Ambil semua ID yang akan terhapus (Cascading) */
         int total_count = GetTotalComments(targetNode);
-        
         int *ids_to_delete = (int*) malloc(total_count * sizeof(int));
 
         if (ids_to_delete != NULL) {
             int count = 0;
-
             CollectSubtreeIDs(targetNode, ids_to_delete, &count);
+            
+            /* 2. Hapus dari Struktur Tree terlebih dahulu (agar pointer putus) */
             DeleteComment(T, comment_id);
 
-            for (int i = 0;i < count;i++) {
-                DeleteKomentarID(LK, ids_to_delete[i]);
+            /* 3. Loop setiap ID untuk Update Karma & Hapus dari List Linear */
+            for (int i = 0; i < count; i++) {
+                int idDel = ids_to_delete[i];
+                
+                /* Ambil data komentar sebelum dihapus untuk hitung karma */
+                Comment cDel = GetCommentFromList(*LK, idDel);
+                
+                if (cDel.comment_id != 0) {
+                    /* Hitung Net Karma komentar tersebut */
+                    int karmaImpact = cDel.upvotes - cDel.downvotes;
+                    
+                    /* Cari Author pemilik komentar/reply tersebut */
+                    User *authorPtr = ListUserGetPointer(LU, cDel.author_id);
+                    
+                    if (authorPtr != NULL) {
+                        authorPtr->karma -= karmaImpact;
+                        
+                        if (authorPtr->comment_count > 0) {
+                            authorPtr->comment_count--;
+                        }
+                    }
+                    
+                    DeleteKomentarID(LK, idDel);
+                }
             }
             free(ids_to_delete);
-
             printf("Komentar ID %d dan %d balasan di bawahnya berhasil dihapus permanen.\n", comment_id, count - 1);
-        } else {
-            printf("Gagal mengalokasi memori untuk penghapusan.\n");
         }
-    }
-    else {
+    } else {
         printf("Komentar tidak ditemukan di struktur Tree.\n");
     }
     
