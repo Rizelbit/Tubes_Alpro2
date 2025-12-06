@@ -87,7 +87,7 @@ static void LoadSubgroddits(char *path, ListSubgroddit *l) {
     printf("Berhasil memuat subgroddit dari %s\n", path);
 }
 
-static void LoadPosts(char *path, ListSubgroddit *subgroddits, ListManager *PM, ListUser *users) {
+static void LoadPosts(char *path, ListSubgroddit *subgroddits, ListManager *PM) {
     START_FILE(path);
     if (EOP) return;
 
@@ -131,7 +131,6 @@ static void LoadPosts(char *path, ListSubgroddit *subgroddits, ListManager *PM, 
         int down = WordToInt(currentWord);
         
         Post p;
-        User now = ListUserGetPointer(&users, *aid);
         CreatePost(&p, pid, sid, aid, title, content, t, up, down);
         
         CommentTree newTree;

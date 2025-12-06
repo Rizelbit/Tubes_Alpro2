@@ -15,12 +15,23 @@ typedef struct {
     int comment_id;
     char post_id[POST_ID_MAX_LEN];
     char author_id[COMMENT_AUTHOR_ID_MAX_LEN];
-    int parent_comment_id;
+    int parent_comment_id;             
     char content[COMMENT_CONTENT_MAX_LEN];
     int upvotes;
     int downvotes;
+    Waktu created_at;
 } Comment;
 
-Comment CreateComment(int comment_id, const char *post_id, const char *author_id, int parent_comment_id, const char *content);
+void CommentCreate(
+    Comment *c,
+    int comment_id,
+    char *post_id,
+    char *author_id,
+    int parent_comment_id,
+    char *content,
+    int upvotes,
+    int downvotes,
+    Waktu created_at
+);
 
 #endif
