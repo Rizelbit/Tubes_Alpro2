@@ -2,7 +2,7 @@
 #include "CommentVoting.h"
 
 //Konstruktor
-UserVoteAddressComment CreateVotedUser (User *user, int value){
+UserVoteAddressComment CreateVotedUserComment (User *user, int value){
     UserVoteAddressComment node = malloc(sizeof(UserVoteNodeComment));
     if (node != NULL) {
         node->user = user;

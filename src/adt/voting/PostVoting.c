@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 //Konstruktor
-UserVoteAddressPost CreateVotedUser (User *user, int value){
+UserVoteAddressPost CreateVotedUserPost (User *user, int value){
     UserVoteAddressPost node = malloc(sizeof(UserVoteNodePost));
     if (node != NULL) {
         node->user = user;
