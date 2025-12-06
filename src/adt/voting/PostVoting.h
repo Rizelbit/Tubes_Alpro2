@@ -28,10 +28,6 @@ UserVoteAddressPost CreateVotedUser(User *user, int value);
 
 PostVoting CreateVotePost(char* author_id, char* id_post);
 
-//Selektor
-const char* GetPostIdPost(const PostVoting *vote);
-
-
 //Operator
 boolean HasUserVotedPost (PostVoting vote, User *user);
 
@@ -44,3 +40,4 @@ void downvotePost (PostVoting *vote, User *user, ListUser L, ListPost P);
 void undovotePost(PostVoting *vote, User *user, ListUser L, ListPost P);
 
 #endif
+
