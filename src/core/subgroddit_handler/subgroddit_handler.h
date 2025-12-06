@@ -2,20 +2,20 @@
 #include "../../adt/list_berkait/linked_list_subgroddit.h"
 #include "../../adt/list_berkait/linked_list_user.h"
 
-void CreateSubgrodditCommand(ListSubgroddit* LS, const char* name);
+void CreateSubgrodditCommand(ListSubgroddit* LS, char* name);
 
-void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, const char* mode, const char* order);
+void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mode, char* order);
 
 void HandleCreateSubgrodditCommand(ListSubgroddit* LS);
 
 void HandleViewSubgrodditCommand(ListSubgroddit* LS, ListUser* LU);
 
-Subgroddit* SearchSubgrodditName(const char* name, ListSubgroddit LS);
+Subgroddit* SearchSubgrodditName(char* name, ListSubgroddit LS);
 
-char* GetCurrentSubgrodditID(ListSubgroddit LS);
+char* GenerateNextSubgrodditID(ListSubgroddit LS);
 
 char* FindUsernameById(ListUser LU, char* id);
 
-ListPost SortListPost(ListPost posts, const char* mode, const char* order);
+ListPost SortListPost(ListPost posts, char* mode, char* order);
 
-boolean IsSubgrodditExist(const char* name, ListSubgroddit LS);
+boolean IsSubgrodditExist(char* name, ListSubgroddit LS);
