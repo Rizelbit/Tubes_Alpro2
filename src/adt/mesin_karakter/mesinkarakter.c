@@ -1,9 +1,18 @@
 #include <stdio.h>
 #include "adt/mesin_karakter/mesinkarakter.h"
+#include "../../core/security/security.h"
 
 char currentChar;
 boolean EOP;
 FILE *pita;
+
+static boolean isDecryptMode = false;
+static int charCounter = 0;
+
+void SetMesinKarakterEncryption(boolean active) {
+    isDecryptMode = active;
+    charCounter = 0;
+}
 
 void START(){
     ADV();
@@ -28,6 +37,7 @@ void ADV(){
 
 void START_FILE(char *filename){
     pita = fopen(filename, "r");
+    charCounter = 0;
     if (pita != NULL){
         ADV_FILE();
     } else {
@@ -36,10 +46,18 @@ void START_FILE(char *filename){
 }
 
 void ADV_FILE(){
-    if (fscanf(pita, "%c", &currentChar) == EOF) {
+    char temp;
+    if (fscanf(pita, "%c", &temp) == EOF) {
         EOP = true;
         fclose(pita);
     } else {
         EOP = false;
+
+        if (isDecryptMode) {
+            currentChar = DecryptChar(temp, charCounter);
+        } else {
+            currentChar = temp;
+        }
+        charCounter++;
     }
 }

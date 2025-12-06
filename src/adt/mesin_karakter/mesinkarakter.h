@@ -1,6 +1,7 @@
 #ifndef __MESIN_KAR_H_
 #define __MESIN_KAR_H_
 
+#include <stdio.h>
 #include "../boolean.h"
 
 #define MARK ';'
@@ -27,5 +28,7 @@ void ADV();
 void START_FILE(char *filename);
 
 void ADV_FILE();
+
+void SetMesinKarakterEncryption(boolean active);
 
 #endif

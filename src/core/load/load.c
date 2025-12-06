@@ -1,6 +1,32 @@
 #include <stdio.h>
 #include "load.h"
 #include "../../adt/post/post.h"
+#include "../security/security.h"
+
+static void LoadConfig(char *path) {
+    START_FILE(path);
+    if (EOP) return;
+
+    while (currentChar != '\n' && !EOP) ADV_FILE();
+    ADV_FILE();
+
+    while (!EOP) {
+        ADVWORD_CSV();
+        if (EndWord) break;
+        char *key = WordToString(currentWord);
+
+        ADVWORD_CSV();
+        int val = WordToInt(currentWord);
+
+        if (isStrEqual(key, "HASHING") && val == 1) {
+            ActivateHashing();
+        }
+        if (isStrEqual(key, "ENCRYPTION") && val == 1) {
+            SetEncryption(true);
+        }
+        free(key);
+    }
+}
 
 static void ConcatPath(char *buffer, char *folder, char *filename) {
     int i = 0, j = 0;
@@ -261,8 +287,58 @@ static void LoadSocial(char *path, SocialGraph *G, ListUser *users) {
     printf("Berhasil memuat %d hubungan sosial dari %s\n", count, path);
 }
 
-void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager,SocialGraph *social) {
+static void LoadVotes(char *path, ListVote *L) {
+    START_FILE(path);
+
+    if (EOP) {
+        printf("File voting.csv tidak ditemukan atau kosong di %s.\n", path);
+        return;
+    }
+
+    while (currentChar != '\n' && !EOP) ADV_FILE();
+    ADV_FILE();
+
+    int count = 0;
+    while (!EOP) {
+        ADVWORD_CSV();
+        if (EndWord) break;
+        char *uid = WordToString(currentWord);
+
+        ADVWORD_CSV();
+        char *typeStr = WordToString(currentWord);
+        TargetType t_type;
+        if (strcmp(typeStr, "POST") == 0) t_type = VOTE_POST;
+        else t_type = VOTE_COMMENT;
+
+        ADVWORD_CSV();
+        char *tid = WordToString(currentWord);
+
+        ADVWORD_CSV();
+        char *voteStr = WordToString(currentWord);
+        VoteType v_type;
+        if (strcmp(voteStr, "UPVOTE") == 0) v_type = VOTE_UP;
+        else v_type = VOTE_DOWN;
+
+        AddVote(L, uid, tid, t_type, v_type);
+        count++;
+
+        free(uid);
+        free(typeStr);
+        free(tid);
+        free(voteStr);
+    }
+    printf("Berhasil memuat %d data voting dari %s\n", count, path);
+}
+
+void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager, SocialGraph *social, ListVote *votes) {
     char path[512];
+
+    InitSecurity();
+
+    sprintf(path, "%s/config.csv", folderName);
+    LoadConfig(path);
+
+    SetMesinKarakterEncryption(isEncryptionActive);
 
     ConcatPath(path, folderName, "user.csv");
     LoadUsers(path, users);
@@ -279,5 +355,10 @@ void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKo
     ConcatPath(path, folderName, "social.csv");
     LoadSocial(path, social, users);
 
-    printf("Proses Load selesai!\n");
+    ConcatPath(path, folderName, "voting.csv");
+    LoadVotes(path, votes);
+
+    SetMesinKarakterEncryption(false);
+
+    printf("Load selesai. Security Status -> Hash: %d, Encrypt: %d\n", isHashingActive, isEncryptionActive);
 }

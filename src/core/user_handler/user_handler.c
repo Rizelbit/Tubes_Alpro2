@@ -1,5 +1,6 @@
 #include "adt/waktu/waktu.h"
 #include "core/user_handler/user_handler.h"
+#include "../security/security.h"
 
 static boolean isLoggedIn = false;
 static int loggedInUserIndex = -1;
@@ -62,13 +63,21 @@ void RegisterUser(ListUser *LU) {
     char password_input[MAX_PASSWORD_STORED];
     CopyWordToCString(password_input, MAX_PASSWORD_STORED);
 
+    char finalPassword[MAX_PASSWORD_STORED];
+    
+    if (isHashingActive) {
+        HashPassword(password_input, finalPassword);
+        printf("(Mode Aman: Password Anda telah di-hash)\n");
+    } else {
+        StrCpy(finalPassword, password_input, MAX_PASSWORD_STORED);
+    }
+
     char user_id[MAX_USER_ID];
     int next_id = ListUserLength(*LU) + 1;
-    sprintf(user_id, "%d", next_id);
+    sprintf(user_id, "USER%03d", next_id);
 
     Waktu created_at = Now();
-
-    User new_user = CreateUser(user_id, username_input, password_input, 0, created_at);
+    User new_user = CreateUser(user_id, username_input, finalPassword, 0, created_at);
 
     ListUserPushBack(LU, new_user);
 
@@ -99,8 +108,15 @@ void Login(ListUser *LU) {
     }
 
     User u = ListUserGet(*LU, idx);
+    char checkPassword[MAX_PASSWORD_STORED];
 
-    if (!isStrEqual(u.password, password_input)) {
+    if (isHashingActive) {
+        HashPassword(password_input, checkPassword);
+    } else {
+        StrCpy(checkPassword, password_input, MAX_PASSWORD_STORED);
+    }
+
+    if (!isStrEqual(u.password, checkPassword)) {
         printf("Password salah. Coba lagi.\n");
         return;
     }

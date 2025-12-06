@@ -40,7 +40,7 @@ static User *GetUserPointerByIndex(ListUser *LU, int idx) {
     return &(p->info);
 }
 
-void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currUser, ListUser *LU, SocialGraph *SG) {
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVote *LV, User **currUser, ListUser *LU, SocialGraph *SG) {
     STARTWORD();
     command_state now_command = FindState(currentWord);
 
@@ -86,7 +86,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
                 printf("Masukkan nama folder penyimpanan: ");
                 STARTWORD();
                 char *folderName = WordToString(currentWord);
-                Save(folderName, *LU, *LS, *LK, *SG);
+                Save(folderName, *LU, *LS, *LK, *SG, *LV);
                 free(folderName);
             }
             break;
@@ -99,19 +99,35 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
                     printf("Masukkan nama folder yang hendak dimuat: ");
                     STARTWORD();
                     char *folderName = WordToString(currentWord);
-                    Load(folderName, LU, LS, LK, PM, SG);
+                    Load(folderName, LU, LS, LK, PM, SG, LV);
                     free(folderName);
                 }
             }
             break;
         case CREATE_SUBGRODDIT:
+            HandleCreateSubgrodditCommand(LS);
+            break;
         case VIEW_SUBGRODDIT:
+            HandleViewSubgrodditCommand(LS, LU);
+            break;
         case UPVOTE_POST:
+            HandleUpvotePost(LS, LV, LU, *currUser);
+            break;
         case DOWNVOTE_POST:
+            HandleDownvotePost(LS, LV, LU, *currUser);
+            break;
         case UNDOVOTE_POST:
+            HandleUndoVotePost(LS, LV, LU, *currUser);
+            break;
         case UPVOTE_COMMENT:
+            HandleUpvoteComment(LS, LK, LV, LU, *currUser);
+            break;
         case DOWNVOTE_COMMENT:
+            HandleDownvoteComment(LS, LK, LV, LU, *currUser);
+            break;
         case UNDOVOTE_COMMENT:
+            HandleUndoVoteComment(LS, LK, LV, LU, *currUser);
+            break;
         case FOLLOW:
             HandleFollowCommand(LU, SG);
             break;
