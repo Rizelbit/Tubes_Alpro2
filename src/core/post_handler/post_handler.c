@@ -136,7 +136,7 @@ void HandleViewPost(ListSubgroddit listSub, ListManager listMgr, ListKomentar li
     free(targetID);
 }
 
-void HandleDeletePost(ListSubgroddit *listSub, ListManager *listMgr, User *currUser) {
+void HandleDeletePost(ListSubgroddit *listSub, ListManager *listMgr, ListKomentar *listKom, ListUser *listUser, User *currUser) {
     if (currUser == NULL) {
         printf("Anda harus login untuk menghapus post.\n");
         return;
@@ -165,11 +165,50 @@ void HandleDeletePost(ListSubgroddit *listSub, ListManager *listMgr, User *currU
     char *confirm = WordToString(currentWord);
 
     if (isStrEqual(confirm, "Y") || isStrEqual(confirm, "y")) {
+        int postKarma = res.postNode->info.upvotes - res.postNode->info.downvotes;
+        currUser->karma -= postKarma;
+        if (currUser->post_count > 0) currUser->post_count--;
+
+        AddressKomentar P = *listKom;
+        AddressKomentar Prev = NULL;
+
+        while (P != NULL) {
+            boolean deleted = false;
+            
+            if (isStrEqual(P->info.post_id, targetID)) {
+                
+                User *authorPtr = ListUserGetPointer(listUser, P->info.author_id);
+                if (authorPtr != NULL) {
+                    int commentKarma = P->info.upvotes - P->info.downvotes;
+                    authorPtr->karma -= commentKarma;
+                    
+                    if (authorPtr->comment_count > 0) {
+                        authorPtr->comment_count--;
+                    }
+                }
+
+                AddressKomentar toDelete = P;
+                if (Prev == NULL) {
+                    *listKom = P->next;
+                    P = *listKom;
+                } else {
+                    Prev->next = P->next;
+                    P = Prev->next;
+                }
+                free(toDelete);
+                deleted = true; 
+            }
+
+            if (!deleted) {
+                Prev = P;
+                P = P->next;
+            }
+        }
+
         ListPostRemove(&res.subNode->info.posts, res.postIdx);
         ListManagerDelete(listMgr, targetID);
 
         printf("Post [%s] dan seluruh komentar terkait berhasil dihapus.\n", targetID);
-        currUser->post_count--;
     } else {
         printf("Penghapusan dibatalkan.\n");
     }

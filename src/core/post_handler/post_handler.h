@@ -26,6 +26,6 @@ void HandleViewPost(ListSubgroddit listSub, ListManager listMgr, ListKomentar li
  * I.S. Pengguna sudah login. Input ID dibaca dari mesin kata.
  * F.S. Post dihapus beserta comment tree-nya jika user adalah pemilik post.
  */
-void HandleDeletePost(ListSubgroddit *listSub, ListManager *listMgr, User *currentUser);
+void HandleDeletePost(ListSubgroddit *listSub, ListManager *listMgr, ListKomentar *listKom, ListUser *listUser, User *currentUser);
 
 #endif

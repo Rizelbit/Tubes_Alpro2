@@ -10,10 +10,10 @@ static void IntToString(int n, char *buf) {
     sprintf(buf, "%d", n);
 }
 
-static void UpdateUserKarma(ListUser *LU, char *username, int amount) {
+static void UpdateUserKarma(ListUser *LU, char *user_id, int amount) {
     NodeUser *P = LU->front; 
     while (P != NULL) {
-        if (isStrEqual(P->info.username, username)) {
+        if (isStrEqual(P->info.user_id, user_id)) {
             P->info.karma += amount;
             return;
         }
@@ -70,18 +70,15 @@ void HandleUpvotePost(ListSubgroddit *LS, ListVote *LV, ListUser *LU, User *curr
         if (existing->vote_type == VOTE_UP) {
             printf("Anda sudah melakukan UPVOTE pada post ini sebelumnya.\n");
         } else {
-            /* SWITCHING: DOWN -> UP */
-            target->info.downvotes--;       // Hapus Downvote lama
-            target->info.upvotes++;         // Tambah Upvote baru
+            target->info.downvotes--;
+            target->info.upvotes++;
             
-            /* Update Karma: Batal -1 (+1), Tambah +1 (+1) => Total +2 */
             UpdateUserKarma(LU, target->info.author_id, 2); 
             
-            existing->vote_type = VOTE_UP;  // Update Memory
+            existing->vote_type = VOTE_UP;
             printf("Berhasil mengubah vote menjadi UPVOTE pada post %s.\n", post_id);
         }
     } else {
-        /* NEW VOTE */
         target->info.upvotes++;
         UpdateUserKarma(LU, target->info.author_id, 1);
         AddVote(LV, currUser->user_id, post_id, VOTE_POST, VOTE_UP);
