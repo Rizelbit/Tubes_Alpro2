@@ -80,11 +80,39 @@ void ViewSubgrodditCommand(ListSubgroddit LS, const char* name, const char* mode
 }
 
 void HandleCreateSubgrodditCommand(ListSubgroddit* LS){
-    
+    ADVWORD();
+    if (EndWord) {
+        printf("Peringatan: Masukkan nama subgroddit. Contoh: CREATE_SUBGRODDIT r/algorithms\n");
+        return;
+    }
+    char *subgrodditName = WordToString(currentWord);
+
+    CreateSubgrodditCommand(LS, subgrodditName);
 }
 
 void HandleViewSubgrodditCommand(ListSubgroddit* LS){
+    ADVWORD();
+    if (EndWord) {
+        printf("Peringatan: Masukkan nama subgroddit. Contoh: VIEW_SUBGRODDIT r/algorithms HOT DECR\n");
+        return;
+    }
+    char *name = WordToString(currentWord);
 
+    ADVWORD();
+    if (EndWord) {
+        printf("Peringatan: Masukkan mode pengurutan. Contoh: VIEW_SUBGRODDIT r/algorithms HOT DECR\n");
+        return;
+    }
+    char *mode = WordToString(currentWord);
+
+    ADVWORD();
+    if (EndWord) {
+        printf("Peringatan: Masukkan order pengurutan. Contoh: VIEW_SUBGRODDIT r/algorithms HOT DECR\n");
+        return;
+    }
+    char *order = WordToString(currentWord);
+
+    ViewSubgrodditCommand(*LS, name, mode, order);
 }
 
 
