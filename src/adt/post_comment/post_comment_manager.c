@@ -89,9 +89,9 @@ void ListManagerDelete(ListManager *list, char *post_id_val) {
                 if (list->front != NULL) {
                     list->front->prev = NULL;
                 } else {
-                    list->back == NULL;
+                    list->back = NULL;
                 }
-            } else if (curr = list->back) {
+            } else if (curr == list->back) {
                 list->back = curr->prev;
                 list->back->prev = NULL;
             } else {
