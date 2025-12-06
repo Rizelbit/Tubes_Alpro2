@@ -23,13 +23,6 @@ PostVoting CreateVotePost (char* author_id, char* id_post){
     return new_vote;
 }
 
-
-//Selektor
-const char* GetPostIdPost (const PostVoting *vote){
-    return vote->id_post;
-}
-
-
 boolean HasUserVotedPost (PostVoting vote, User *user){
     UserVoteAddressPost p;
     p=vote.voters;
@@ -219,3 +212,4 @@ void undovotePost(PostVoting *vote, User *user, ListUser L, ListPost P) {
 
     printf("Vote Anda pada post %s berhasil dibatalkan.\n", vote->id_post);
 }
+
