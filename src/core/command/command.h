@@ -11,6 +11,7 @@
 #include "../profile_handler/profile_handler.h"
 #include "../user_handler/user_handler.h"
 #include "../social_handler/social_handler.h"
+#include "../subgroddit_handler/subgroddit_handler.h"
 #include "../help_handler/help_handler.h"
 
 typedef enum {
