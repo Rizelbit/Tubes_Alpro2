@@ -6,6 +6,7 @@
 #include "adt/list_berkait/linked_list_post.h"
 #include "adt/comment_tree/list_komentar.h"
 #include "adt/post_comment/post_comment_manager.h"
+#include "core/user_handler/user_handler.h"
 
 int main() {
     ListUser daftarUser = ListUserCreate();
@@ -25,7 +26,6 @@ int main() {
     printf("================================================================\n");
     
     printf("Jumlah User Terload: %d\n", ListUserLength(daftarUser));
-    
     if (!ListUserIsEmpty(daftarUser)) {
         printf("Daftar Username: ");
         ListUserPrint(daftarUser);
@@ -98,7 +98,7 @@ int main() {
 
     while(1) {
         printf(">> ");
-        InputCommand(&daftarSubgroddit.front->info.posts, &daftarKomentar, &commentManager);
+        InputCommand(&daftarSubgroddit.front->info.posts, &daftarKomentar, &commentManager, &daftarUser);
     }
 
     return 0;

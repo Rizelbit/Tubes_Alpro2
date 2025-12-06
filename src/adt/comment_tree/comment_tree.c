@@ -1,4 +1,4 @@
-#include "comment_tree.h"
+#include "adt/comment_tree/comment_tree.h"
 #include <stdio.h>
 
 void CreateCommentTree(CommentTree *T) {

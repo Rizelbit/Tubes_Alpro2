@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "PostVoting.h"
+#include "adt/voting/PostVoting.h"
 
 //Konstruktor
 PostVoting CreateVotePost (Post *post){

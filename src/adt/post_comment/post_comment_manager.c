@@ -1,4 +1,4 @@
-#include "post_comment_manager.h"
+#include "adt/post_comment/post_comment_manager.h"
 #include <stdio.h>
 
 ListManager ListManagerCreate() {

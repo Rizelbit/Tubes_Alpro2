@@ -1,7 +1,7 @@
 #ifndef LINKED_LIST_USER_H
 #define LINKED_LIST_USER_H
 
-#include "../boolean.h"
+#include "adt/boolean.h"
 #include "../user/user.h"
 #include <stdlib.h>
 

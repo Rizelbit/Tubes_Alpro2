@@ -28,7 +28,7 @@ command_state FindState(Word command) {
     return INVALID;
 }
 
-void InputCommand(ListPost *LP, ListKomentar *LK, ListManager *PM) {
+void InputCommand(ListPost *LP, ListKomentar *LK, ListManager *PM, ListUser *LU) {
     STARTWORD();
 
     command_state now_command = FindState(currentWord);
@@ -44,13 +44,13 @@ void InputCommand(ListPost *LP, ListKomentar *LK, ListManager *PM) {
             DeleteCommentCommand(LP, LK, PM);
             break;
         case REGISTER:
-            printf("INI REGISTER\n");
+            RegisterUser(*LU);
             break;
         case LOGIN:
-            printf("INI LOGIN\n");
+            Login(*LU);
             break;
         case LOGOUT:
-            printf("INI LOGOUT\n");
+            Logout();
             break;
         case QUIT:
         case PROFILE:
