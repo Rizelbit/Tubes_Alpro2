@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "CommentVoting.h"
+#include "adt/voting/CommentVoting.h"
 
 //Konstruktor
 CommentVoting CreateVoteComment (Post *post, int idx){

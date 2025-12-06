@@ -1,0 +1,26 @@
+gcc -Wall -Wextra -Isrc -g -c src/main.c -o build/main.o
+gcc -Wall -Wextra -Isrc -g -c src/core/load.c -o build/core/load.o
+gcc -Wall -Wextra -Isrc -g -c src/core/command/command.c -o build/core/command/command.o
+gcc -Wall -Wextra -Isrc -g -c src/core/comment_handler/comment_handler.c -o build/core/comment_handler/comment_handler.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/waktu/waktu.c -o build/adt/waktu/waktu.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/voting/PostVoting.c -o build/adt/voting/PostVoting.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/voting/CommentVoting.c -o build/adt/voting/CommentVoting.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/user/user.c -o build/adt/user/user.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/tree/tree.c -o build/adt/tree/tree.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/tree/linked_list_tree.c -o build/adt/tree/linked_list_tree.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/subgrodit/subgrodit.c -o build/adt/subgrodit/subgrodit.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/stack/stack.c -o build/adt/stack/stack.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/social/social.c -o build/adt/social/social.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/post_comment/post_comment_manager.c -o build/adt/post_comment/post_comment_manager.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/post/post.c -o build/adt/post/post.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/mesin_kata/mesinkata.c -o build/adt/mesin_kata/mesinkata.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/mesin_karakter/mesinkarakter.c -o build/adt/mesin_karakter/mesinkarakter.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/list_berkait/linked_list_user.c -o build/adt/list_berkait/linked_list_user.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/list_berkait/linked_list_subgroddit.c -o build/adt/list_berkait/linked_list_subgroddit.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/list_berkait/linked_list_post.c -o build/adt/list_berkait/linked_list_post.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/graph/graph_social.c -o build/adt/graph/graph_social.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/comment_tree/list_komentar.c -o build/adt/comment_tree/list_komentar.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/comment_tree/comment_tree.c -o build/adt/comment_tree/comment_tree.o
+gcc -Wall -Wextra -Isrc -g -c src/adt/comment/comment.c -o build/adt/comment/comment.o
+gcc -Wall -Wextra -Isrc -g -c src/core/user_handler/user_handler.c -o build/core/user_handler/user_handler.o
+gcc build/main.o build/core/load.o build/core/command/command.o build/core/comment_handler/comment_handler.o build/adt/waktu/waktu.o build/adt/voting/PostVoting.o build/adt/voting/CommentVoting.o build/adt/user/user.o build/adt/tree/tree.o build/adt/tree/linked_list_tree.o build/adt/subgrodit/subgrodit.o build/adt/stack/stack.o build/adt/social/social.o build/adt/post_comment/post_comment_manager.o build/adt/post/post.o build/adt/mesin_kata/mesinkata.o build/adt/mesin_karakter/mesinkarakter.o build/adt/list_berkait/linked_list_user.o build/adt/list_berkait/linked_list_subgroddit.o build/adt/list_berkait/linked_list_post.o build/adt/graph/graph_social.o build/adt/comment_tree/list_komentar.o build/adt/comment_tree/comment_tree.o build/adt/comment/comment.o build/core/user_handler/user_handler.o -o bin/main

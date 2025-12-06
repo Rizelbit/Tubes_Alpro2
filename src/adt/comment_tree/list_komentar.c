@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "list_komentar.h"
+#include "adt/comment_tree/list_komentar.h"
 
 void CreateListKomentar(ListKomentar *L) {
     *L = NULL;

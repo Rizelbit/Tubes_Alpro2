@@ -1,0 +1,119 @@
+#include "adt/waktu/waktu.h"
+#include "core/user_handler/user_handler.h"
+
+static boolean isLoggedIn = false;
+static int loggedInUserIndex = -1;
+
+static void CopyWordToCString(char *dest, int max_len) {
+    int i = 0;
+
+    while (i < currentWord.Length && i < (max_len - 1)) {
+        dest[i] = currentWord.TabWord[i];
+        i++;
+    }
+    dest[i] = '\0';
+}
+
+static int FindUserIndexByUsername(ListUser *LU, char *username) {
+    int n = ListUserLength(*LU);
+    int i;
+    for (i = 0; i < n; i++) {
+        User u = ListUserGet(*LU, i);
+        if (isStrEqual(u.username, username)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+
+boolean IsUserLoggedIn(void) {
+    return isLoggedIn;
+}
+
+int GetLoggedInUserIndex(void) {
+    return loggedInUserIndex;
+}
+
+void RegisterUser(ListUser *LU) {
+    if (isLoggedIn) {
+        printf("Wah, kamu sudah login. Logout dulu sebelum mendaftar akun baru.\n");
+        return;
+    }
+
+    printf("Masukkan username: ");
+    STARTWORD();
+    char username_input[MAX_USERNAME_LEN];
+    CopyWordToCString(username_input, MAX_USERNAME_LEN);
+
+    if (FindUserIndexByUsername(LU, username_input) != -1) {
+        printf("Username sudah digunakan. Silakan pilih username lain.\n");
+        return;
+    }
+
+    printf("Masukkan password: ");
+    STARTWORD();
+    char password_input[MAX_PASSWORD_STORED];
+    CopyWordToCString(password_input, MAX_PASSWORD_STORED);
+
+    char user_id[MAX_USER_ID];
+    int next_id = ListUserLength(*LU) + 1;
+    sprintf(user_id, "%d", next_id);
+
+    Waktu created_at = Now();
+
+    User new_user = CreateUser(user_id, username_input, password_input, 0, created_at);
+
+    ListUserPushBack(LU, new_user);
+
+    printf("Halo %s, akunmu berhasil didaftarkan!\n", username_input);
+}
+
+
+void Login(ListUser *LU) {
+    if (isLoggedIn) {
+        printf("Kamu sudah login sebelumnya. Silakan logout terlebih dahulu.\n");
+        return;
+    }
+
+    printf("Masukkan username: ");
+    STARTWORD();
+    char username_input[MAX_USERNAME_LEN];
+    CopyWordToCString(username_input, MAX_USERNAME_LEN);
+
+    printf("Masukkan password: ");
+    STARTWORD();
+    char password_input[MAX_PASSWORD_STORED];
+    CopyWordToCString(password_input, MAX_PASSWORD_STORED);
+
+    int idx = FindUserIndexByUsername(LU, username_input);
+    if (idx == -1) {
+        printf("Username tidak ditemukan. Silakan daftar terlebih dahulu.\n");
+        return;
+    }
+
+    User u = ListUserGet(*LU, idx);
+
+    if (!isStrEqual(u.password, password_input)) {
+        printf("Password salah. Coba lagi.\n");
+        return;
+    }
+
+    isLoggedIn = true;
+    loggedInUserIndex = idx;
+
+    printf("Selamat datang, %s!\n", u.username);
+}
+
+
+void Logout(void) {
+    if (!isLoggedIn) {
+        printf("Kamu belum login.\n");
+        return;
+    }
+
+    isLoggedIn = false;
+    loggedInUserIndex = -1;
+
+    printf("Kamu berhasil logout.\n");
+}

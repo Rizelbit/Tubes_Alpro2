@@ -4,7 +4,7 @@
 #include "../boolean.h"
 #include "../mesin_karakter/mesinkarakter.h"
 
-#define NMax 50
+#define NMax 2048
 #define BLANK ' '
 
 typedef struct
