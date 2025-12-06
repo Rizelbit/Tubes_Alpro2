@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "ascii_art.h"
+#include "utils/ascii_art.h"
 
 #define C_RESET          "\x1b[0m"
 #define C_BRIGHT_MAGENTA "\x1b[95m"

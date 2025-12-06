@@ -1,4 +1,5 @@
 #include "command.h"
+#include "utils/ascii_art.h"
 
 command_state FindState(Word command) {
     if (isWordStrEqual(command, "REGISTER")) return REGISTER;
@@ -46,9 +47,11 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVot
 
     switch (now_command) {
         case VIEW_POST:
+            printPosted();
             HandleViewPost(*LS, *PM, *LK);
             break;
         case COMMENT:
+            printCommented();
             CommentCommand(LS, LK, PM, *currUser);
             break;
         case DELETE_COMMENT:
@@ -69,6 +72,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVot
             *currUser = NULL;
             break;
         case POST:
+            printPosted();
             HandlePost(LS, PM, *currUser);
             break;
         case DELETE_POST:
@@ -105,27 +109,35 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVot
             }
             break;
         case CREATE_SUBGRODDIT:
+            printSubGroditt();
             HandleCreateSubgrodditCommand(LS, *currUser);
             break;
         case VIEW_SUBGRODDIT:
+            printSubGroditt();
             HandleViewSubgrodditCommand(LS, LU, *currUser);
             break;
         case UPVOTE_POST:
+            printVoted();
             HandleUpvotePost(LS, LV, LU, *currUser);
             break;
         case DOWNVOTE_POST:
+            printVoted();
             HandleDownvotePost(LS, LV, LU, *currUser);
             break;
         case UNDOVOTE_POST:
+            printVoted();
             HandleUndoVotePost(LS, LV, LU, *currUser);
             break;
         case UPVOTE_COMMENT:
+            printVoted();
             HandleUpvoteComment(LS, LK, LV, LU, *currUser);
             break;
         case DOWNVOTE_COMMENT:
+            printVoted();
             HandleDownvoteComment(LS, LK, LV, LU, *currUser);
             break;
         case UNDOVOTE_COMMENT:
+            printVoted();
             HandleUndoVoteComment(LS, LK, LV, LU, *currUser);
             break;
         case FOLLOW:
@@ -141,6 +153,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVot
             HandleFollowingCommand(LU, SG);
             break;
         case HELP:
+            printHelp();
             HandleHelpCommand(*currUser);
             break;
         case INVALID:

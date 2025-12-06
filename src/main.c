@@ -10,6 +10,7 @@
 #include "adt/comment_tree/list_komentar.h"
 #include "adt/graph/graph_social.h"
 #include "adt/voting/voting.h"
+#include "utils/ascii_art.h"
 
 int main() {
     ListUser daftarUser = ListUserCreate();
