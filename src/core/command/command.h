@@ -3,8 +3,13 @@
 #ifndef COMMAND_H
 #define COMMAND_H
 
-#include "core/load.h"
-#include "main.h"
+#include "../load/load.h"
+#include "../save/save.h"
+#include "../../main.h"
+#include "../comment_handler/comment_handler.h"
+#include "../post_handler/post_handler.h"
+#include "../profile_handler/profile_handler.h"
+#include "../help_handler/help_handler.h"
 
 typedef enum {
     REGISTER,
@@ -31,11 +36,12 @@ typedef enum {
     FOLLOWING,
     SAVE,
     LOAD,
-    INVALID
+    INVALID,
+    HELP
 } command_state;
 
 command_state FindState(Word perintah);
 
-void InputCommand();
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *currentUser, ListUser *LU, SocialGraph *SG);
 
 #endif

@@ -25,27 +25,71 @@ command_state FindState(Word command) {
     if (isWordStrEqual(command, "FOLLOWING")) return FOLLOWING;
     if (isWordStrEqual(command, "SAVE")) return SAVE;
     if (isWordStrEqual(command, "LOAD")) return LOAD;
+    if (isWordStrEqual(command, "HELP")) return HELP;
     return INVALID;
 }
 
-void InputCommand() {
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *currUser, ListUser *LU, SocialGraph *SG) {
     STARTWORD();
-
     command_state now_command = FindState(currentWord);
 
     switch (now_command) {
-        case REGISTER:
-        case LOGIN:
-        case LOGOUT:
-        case QUIT:
-        case PROFILE:
-        case POST:
         case VIEW_POST:
+            HandleViewPost(*LS, *PM, *LK);
+            break;
+        case COMMENT:
+            CommentCommand(LS, LK, PM, currUser);
+            break;
+        case DELETE_COMMENT:
+            DeleteCommentCommand(LS, LK, PM, currUser);
+            break;
+        case REGISTER:
+            printf("INI REGISTER\n");
+            break;
+        case LOGIN:
+            printf("INI LOGIN\n");
+            break;
+        case LOGOUT:
+            printf("INI LOGOUT\n");
+            break;
+        case POST:
+            HandlePost(LS, PM, currUser);
+            break;
         case DELETE_POST:
+            HandleDeletePost(LS, PM, currUser);
+            break;
+        case QUIT:
+            printf("Bye bye!\n");
+            exit(0);
+            break;
+        case PROFILE:
+            HandleProfileCommand(LU, LS, LK, SG, currUser);
+            break;
+        case SAVE:
+            {
+                printf("Masukkan nama folder penyimpanan: ");
+                STARTWORD();
+                char *folderName = WordToString(currentWord);
+                Save(folderName, *LU, *LS, *LK, *SG);
+                free(folderName);
+            }
+            break;
+
+        case LOAD:
+            {
+                if (currUser != NULL) {
+                    printf("Anda harus keluar (LOGOUT) terlebih dahulu untuk melakukan LOAD.\n");
+                } else {
+                    printf("Masukkan nama folder yang hendak dimuat: ");
+                    STARTWORD();
+                    char *folderName = WordToString(currentWord);
+                    Load(folderName, LU, LS, LK, PM, SG);
+                    free(folderName);
+                }
+            }
+            break;
         case CREATE_SUBGRODDIT:
         case VIEW_SUBGRODDIT:
-        case COMMENT:
-        case DELETE_COMMENT:
         case UPVOTE_POST:
         case DOWNVOTE_POST:
         case UNDOVOTE_POST:
@@ -56,11 +100,12 @@ void InputCommand() {
         case UNFOLLOW:
         case FOLLOWERS:
         case FOLLOWING:
-        case SAVE:
-        case LOAD:
+        case HELP:
+            HandleHelpCommand(currUser);
+            break;
         case INVALID:
             {
-                printf("Command tidak valid sama sekali!\n\n");
+                printf("Command tidak valid sama sekali!\n");
                 break;
             }
     }

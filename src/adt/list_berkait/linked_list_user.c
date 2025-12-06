@@ -195,6 +195,30 @@ int ListUserFind(ListUser list, char* user_id_val) {
     return -1;
 }
 
+User* ListUserGetPointer(ListUser *list, char *user_id_val) {
+    NodeUser *curr = list->front;
+
+    while (curr != NULL) {
+        if (isStrEqual(curr->info.user_id, user_id_val)) {
+            return &(curr->info);
+        }
+        curr = curr->next;
+    }
+    return NULL;
+}
+
+NodeUser* ListUserFindNodeByUsername(ListUser list, char* username) {
+    NodeUser *curr = list.front;
+
+    while (curr != NULL) {
+        if (isStrEqual(curr->info.username, username)) {
+            return curr;
+        }
+        curr = curr->next;
+    }
+    return NULL;
+}
+
 void ListUserPrint(ListUser list) {
     NodeUser *curr = list.front;
     printf("[");

@@ -1,190 +1,202 @@
-#include "../boolean.h"
-#include "../comment/comment.h" 
-#include "../tree/tree.h"  
-#include "comment_tree.h"    
+#include "comment_tree.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 void CreateCommentTree(CommentTree *T) {
     *T = NULL;
 }
 
 CommentTree NewCommentTree(int comment_id) {
-    return newTree(comment_id,NULL);
+    CommentTree node = (CommentTree) malloc(sizeof(CommentTreeNode));
+    if (node != NULL) {
+        node->comment_id = comment_id;
+        node->first_child = NULL;
+        node->next_sibling = NULL;
+    }
+    return node;
 }
 
 void DeallocCommentTree(CommentTree *T) {
-    deallocTree(T);
+        if (*T == NULL) return;
+
+    DeallocCommentTree(&((*T)->first_child));
+    DeallocCommentTree(&((*T)->next_sibling));
+
+    free(*T);
+    *T = NULL;
 }
 
 CommentTree SearchComment(CommentTree T, int comment_id) {
-    if (isTreeEmpty(T)) return NULL;
-    if (ROOT(T) == comment_id) return T;
+    if (T == NULL) return NULL;
 
-    AddressChild currentChild = CHILD(T);
-    CommentTree result = NULL;
-    while (currentChild != NULL) {
-        result = SearchComment(INFO(currentChild), comment_id);
-        if (result != NULL) {
-            return result;
-        }
-        currentChild = NEXT(currentChild);
-    }
-    return NULL;
-}
+    if (T->comment_id == comment_id) return T;
 
-void AddTopLevelComment(CommentTree *T, ElTypeComment C) {
-    if (C.parent_comment_id != ID_COMMENT_LEVEL_1) {
-        return;
-    }
-    insertTreeLast(*T, C.comment_id);
-    printf("Komentar berhasil ditambahkan ke post %s\n", C.post_id);
-}
+    CommentTree childResult = SearchComment(T->first_child, comment_id);
+    if (childResult != NULL)
+        return childResult;
 
-void AddReplyToComment(CommentTree T, int parent_id, ElTypeComment C){
-    CommentTree parentNode = SearchComment(T,parent_id);
-
-    if (parentNode == NULL) {
-        printf("Komentar #%d tidak ditemukan! Balasan gagal ditambahkan.\n", parent_id);
-        return;
-    }
-
-    if (C.parent_comment_id != parent_id) {
-        return;
-    }
-
-    insertTreeLast(parentNode, C.comment_id);
-    printf("Balasan berhasil ditambahkan ke komentar #3.\n", parent_id);
+    return SearchComment(T->next_sibling, comment_id);
 }
 
 CommentTree FindParentNode(CommentTree T, int child_id) {
-    if (isTreeEmpty(T)) {
-        return NULL;
-    }
+    if (T == NULL) return NULL;
 
-    AddressChild currentChild = CHILD(T);
-    while (currentChild != NULL) {
-        if (ROOT(INFO(currentChild)) == child_id) {
+    CommentTree c = T->first_child;
+
+    while (c != NULL) {
+        if (c->comment_id == child_id)
             return T;
-        }
-        currentChild = NEXT(currentChild);
+
+        CommentTree rec = FindParentNode(c, child_id);
+        if (rec != NULL)
+            return rec;
+
+        c = c->next_sibling;
     }
 
-    currentChild = CHILD(T);
-    CommentTree result = NULL;
-    while (currentChild != NULL) {
-        result = FindParentNode(INFO(currentChild), child_id);
-        if (result != NULL) {
-            return result;
-        }
-        currentChild = NEXT(currentChild);
-    }
     return NULL;
+}
+
+void AddTopLevelComment(CommentTree *T, Comment C) {
+    if (C.parent_comment_id != ID_COMMENT_LEVEL_1)
+        return;
+
+    CommentTree newNode = NewCommentTree(C.comment_id);
+
+    if (*T == NULL) {
+        *T = newNode;
+    } else {
+        CommentTree p = *T;
+        while (p->next_sibling != NULL) {
+            p = p->next_sibling;
+        }
+        p->next_sibling = newNode;
+    }
+
+    printf("Komentar berhasil ditambahkan ke post %s.\n", C.post_id);
+}
+
+void AddReplyToComment(CommentTree T, int parent_id, Comment C){
+    CommentTree parent = SearchComment(T, parent_id);
+
+    if (parent == NULL) {
+        printf("Komentar #%d tidak ditemukan.\n", parent_id);
+        return;
+    }
+
+    if (C.parent_comment_id != parent_id)
+        return;
+
+    CommentTree newNode = NewCommentTree(C.comment_id);
+
+    if (parent->first_child == NULL) {
+        parent->first_child = newNode;
+    } else {
+        CommentTree p = parent->first_child;
+        while (p->next_sibling != NULL) {
+            p = p->next_sibling;
+        }
+        p->next_sibling = newNode;
+    }
+
+    printf("Balasan berhasil ditambahkan ke komentar #%d.\n", parent_id);
 }
 
 void DeleteComment(CommentTree *T, int comment_id) {
     if (*T == NULL) {
-        printf("Komentar #%d tidak ditemukan! Gagal menghapus komentar.\n", comment_id);
+        printf("Komentar #%d tidak ditemukan!\n", comment_id);
         return;
     }
 
-    CommentTree parentNode = FindParentNode(*T, comment_id);
-    if (parentNode == NULL) {
-        printf("Komentar #%d tidak ditemukan. Gagal menghapus komentar.\n", comment_id);
+    // Kasus: node target adalah ROOT LEVEL
+    if ((*T)->comment_id == comment_id) {
+        CommentTree toDelete = *T;
+        *T = (*T)->next_sibling;
+        toDelete->next_sibling = NULL;
+        DeallocCommentTree(&toDelete);
+        printf("Komentar #%d beserta seluruh reply-nya dihapus.\n", comment_id);
+        return;
+    }
+    CommentTree parent = FindParentNode(*T, comment_id);
+
+    if (parent == NULL) {
+        printf("Komentar #%d tidak ditemukan.\n", comment_id);
         return;
     }
 
-    int idx = indexOfChild(CHILD(parentNode), comment_id);
-    if (idx == IDX_UNDEF) {
+    CommentTree *childPtr = &(parent->first_child);
+    while (*childPtr != NULL && (*childPtr)->comment_id != comment_id) {
+        childPtr = &((*childPtr)->next_sibling);
+    }
+
+    if (*childPtr == NULL) {
         return;
     }
 
-    deleteTreeAt(&parentNode, idx);
-    printf("Komentar #%d dan semua reply di bawahnya berhasil dihapus.\n", comment_id);
+    CommentTree delNode = *childPtr;
+    *childPtr = delNode->next_sibling;
+    delNode->next_sibling = NULL;
+
+    DeallocCommentTree(&delNode);
+
+    printf("Komentar #%d dan semua reply di dalamnya dihapus.\n", comment_id);
 }
 
-// Untuk menampilkan komentar masih belum bisa dicoba, menunggu main
+void PrintIndentation(int level) {
+    for (int i = 0; i < level * 4; i++) {
+        printf(" ");
+    }
+}
 
-// void PrintIndentation(int level) {
-//     for (int i = 0; i < level * 4; i++) {
-//         printf(" ");
-//     }
-// }
+void DisplayCommentRecursive(CommentTree T, int level, ListKomentar L) {
+    if (T == NULL) return;
 
-// void DisplayCommentRecursive(CommentTree T, int level, ListKomentar *L) {
-//     if (isTreeEmpty(T)) {
-//         return;
-//     }
+    Comment c = GetCommentFromList(L, T->comment_id);
 
-//     Comment currentComment = GetCommentData(ROOT(T), L); 
-//     if (currentComment.comment_id == 0 && ROOT(T) != 0) {
-//         PrintIndentation(level);
-//         printf("Data Komentar Tidak Ditemukan\n", ROOT(T));
-//     }
-    
-//     PrintIndentation(level);
-//     printf("[%d] (%s) %s\n", 
-//            currentComment.comment_id, 
-//            currentComment.author_id, 
-//            currentComment.content);
-    
-//     PrintIndentation(level); 
-//     printf(" %d %d\n", currentComment.upvotes, currentComment.downvotes); 
-      
-//     AddressChild currentChild = CHILD(T);
-//     while (currentChild != NULL) {
-//         DisplayCommentRecursive(INFO(currentChild), level + 1, L); 
-//         currentChild = NEXT(currentChild);
-//     }
-// }
-
-
-// void DisplayCommentTree(CommentTree T, ListKomentar *L) {
-//     if (isTreeEmpty(T) || isChildEmpty(T)) {
-//         printf("Komentar: Tidak ada komentar.\n");
-//         return;
-//     }
-
-//     printf("Komentar:\n");
-    
-//     AddressChild currentChild = CHILD(T);
-//     int top_level_index = 1;
-    
-//     while (currentChild != NULL) {
-//         printf("%d. ", top_level_index);
-//         DisplayCommentRecursive(INFO(currentChild), 0, L);
-//         currentChild = NEXT(currentChild);
-//         top_level_index++;
-//     }
-// }
-
-int GetTotalCommentsHelper(CommentTree T) {
-    if (isTreeEmpty(T)) {
-        return 0;
+    if (c.comment_id != 0) {
+        PrintIndentation(level);
+        printf("[%d] (%s) %s\n", c.comment_id, c.author_id, c.content);
+        PrintIndentation(level);
+        printf("%d upvotes ↑  | %d downvotes ↓\n", c.upvotes, c.downvotes);
+    } else {
+        PrintIndentation(level);
+        printf("[ID:%d] (data tidak ditemukan)\n", T->comment_id);
     }
 
-    int count = 1;
-    AddressChild currentChild = CHILD(T);
-    while (currentChild != NULL) {
-        count += GetTotalCommentsHelper(INFO(currentChild));
-        currentChild = NEXT(currentChild);
+    DisplayCommentRecursive(T->first_child, level + 1, L);
+    DisplayCommentRecursive(T->next_sibling, level, L);
+}
+
+void DisplayCommentTree(CommentTree T, ListKomentar L) {
+    if (T == NULL) {
+        printf("Komentar: Tidak ada komentar.\n");
+        return;
     }
-    
-    return count;
+
+    printf("Komentar:\n");
+    DisplayCommentRecursive(T, 0, L);
 }
 
 int GetTotalComments(CommentTree T) {
-    if (isTreeEmpty(T) || isChildEmpty(T)) {
-        return 0;
-    }
-    
-    int total = 0;
-    AddressChild currentChild = CHILD(T);
-    
-    while (currentChild != NULL) {
-        total += GetTotalCommentsHelper(INFO(currentChild));
-        currentChild = NEXT(currentChild);
-    }
-    
-    return total;
+ if (T == NULL) return 0;
+
+    return 1 + GetTotalComments(T->first_child) + GetTotalComments(T->next_sibling);
+}
+
+static void collectRecursive(CommentTree T, int *buffer, int *count) {
+    if (T == NULL) return;
+
+    buffer[*count] = T->comment_id;
+    (*count)++;
+
+    collectRecursive(T->first_child, buffer, count);
+    collectRecursive(T->next_sibling, buffer, count);
+}
+
+void CollectSubtreeIDs(CommentTree T, int *buffer, int *count) {
+    if (T == NULL) return;
+
+    buffer[*count] = T->comment_id;
+    (*count)++;
+
+    collectRecursive(T->first_child, buffer, count);
 }

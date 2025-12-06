@@ -48,6 +48,8 @@ void ListUserRemove(ListUser *list, int index);
 /* *************** OPERASI TAMBAHAN *************** */
 /* Mengembalikan indeks elemen dengan USER ID tertentu, -1 jika tidak ada */
 int ListUserFind(ListUser list, char* user_id_val);
+User* ListUserGetPointer(ListUser *list, char* user_id_val);
+NodeUser* ListUserFindNodeByUsername(ListUser list, char* username);
 
 void ListUserPrint(ListUser list);
 ListUser ListUserConcat(ListUser l1, ListUser l2);

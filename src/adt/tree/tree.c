@@ -96,5 +96,5 @@ void deleteTreeAt(Tree *t, int idx){
 }
 
 int lengthTreeChild(Tree t){
-    lengthChild(CHILD(t));
+    return lengthChild(CHILD(t));
 }

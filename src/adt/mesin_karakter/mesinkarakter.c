@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "mesinkarakter.h"
+#include "adt/mesin_karakter/mesinkarakter.h"
 
 char currentChar;
 boolean EOP;
