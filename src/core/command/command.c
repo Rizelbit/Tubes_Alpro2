@@ -1,6 +1,24 @@
 #include "command.h"
 #include "utils/ascii_art.h"
 
+/* --- Helper Function untuk Hashing --- */
+static void BatchHashPasswords(ListUser *l) {
+    NodeUser *curr = l->front;
+    while (curr != NULL) {
+        char oldPass[255]; 
+        int i = 0;
+        while (curr->info.password[i] != '\0' && i < 254) {
+            oldPass[i] = curr->info.password[i];
+            i++;
+        }
+        oldPass[i] = '\0';
+
+        HashPassword(oldPass, curr->info.password);
+        
+        curr = curr->next;
+    }
+}
+
 command_state FindState(Word command) {
     if (isWordStrEqual(command, "REGISTER")) return REGISTER;
     if (isWordStrEqual(command, "LOGIN")) return LOGIN;
@@ -27,6 +45,9 @@ command_state FindState(Word command) {
     if (isWordStrEqual(command, "SAVE")) return SAVE;
     if (isWordStrEqual(command, "LOAD")) return LOAD;
     if (isWordStrEqual(command, "HELP")) return HELP;
+    if (isWordStrEqual(command, "ACTIVATE_HASHING")) return ACTIVATE_HASHING;
+    if (isWordStrEqual(command, "ENCRYPT_DATA")) return ENCRYPT_DATA;
+    
     return INVALID;
 }
 
@@ -43,6 +64,8 @@ static User *GetUserPointerByIndex(ListUser *LU, int idx) {
 
 void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVote *LV, User **currUser, ListUser *LU, SocialGraph *SG) {
     STARTWORD();
+    if (EndWord) return;
+
     command_state now_command = FindState(currentWord);
 
     switch (now_command) {
@@ -155,6 +178,60 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, ListVot
         case HELP:
             printHelp();
             HandleHelpCommand(*currUser);
+            break;
+        case ACTIVATE_HASHING:
+            {
+                if (isHashingActive) {
+                    printf("Hashing password SUDAH AKTIF.\n");
+                } else {
+                    printf("\n[!!!] PERINGATAN KEAMANAN [!!!]\n");
+                    printf("Anda akan mengaktifkan Hashing Password.\n");
+                    printf("Seluruh password di memori akan dikonversi menjadi Hash.\n");
+                    printf("Ketik 'Y' untuk konfirmasi: ");
+                    
+                    STARTWORD();
+                    char *confirm = WordToString(currentWord);
+                    
+                    if (isStrEqual(confirm, "Y") || isStrEqual(confirm, "y")) {
+                        BatchHashPasswords(LU);
+                        ActivateHashing();
+                        printf(">> SUCCESS: Hashing telah diaktifkan.\n");
+                        printf(">> INFO: Lakukan SAVE untuk update file user.csv.\n");
+                    } else {
+                        printf("Aksi dibatalkan.\n");
+                    }
+                    free(confirm);
+                }
+            }
+            break;
+
+        case ENCRYPT_DATA:
+            {
+                ADVWORD();
+                if (EndWord) {
+                    printf("Gunakan perintah: ENCRYPT_DATA <ON/OFF>\n");
+                } else {
+                    char *arg = WordToString(currentWord);
+                    if (isStrEqual(arg, "ON")) {
+                        if (isEncryptionActive) {
+                            printf("Enkripsi file sudah aktif.\n");
+                        } else {
+                            SetEncryption(true);
+                            printf(">> Enkripsi file DIAKTIFKAN (efek saat SAVE).\n");
+                        }
+                    } else if (isStrEqual(arg, "OFF")) {
+                        if (!isEncryptionActive) {
+                            printf("Enkripsi file sudah non-aktif.\n");
+                        } else {
+                            SetEncryption(false);
+                            printf(">> Enkripsi file DINONAKTIFKAN (efek saat SAVE).\n");
+                        }
+                    } else {
+                        printf("Argumen tidak dikenali. Gunakan ON atau OFF.\n");
+                    }
+                    free(arg);
+                }
+            }
             break;
         case INVALID:
             {

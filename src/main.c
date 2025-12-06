@@ -35,6 +35,6 @@ int main() {
         printf(">> ");
         InputCommand(&daftarSubgroddit, &commentManager, &daftarKomentar, &daftarVote, &currentUser, &daftarUser, &socialGraph);
     }
-    
+
     return 0;
 }

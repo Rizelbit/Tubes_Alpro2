@@ -14,6 +14,7 @@
 #include "../subgroddit_handler/subgroddit_handler.h"
 #include "../help_handler/help_handler.h"
 #include "../voting_handler/voting_handler.h"
+#include "../../core/security/security.h"
 
 typedef enum {
     REGISTER,
@@ -41,7 +42,9 @@ typedef enum {
     SAVE,
     LOAD,
     INVALID,
-    HELP
+    HELP,
+    ACTIVATE_HASHING,
+    ENCRYPT_DATA
 } command_state;
 
 command_state FindState(Word perintah);
