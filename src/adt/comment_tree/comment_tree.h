@@ -34,5 +34,6 @@ void DeleteComment(CommentTree *T, int comment_id);
 void DisplayCommentTree(CommentTree T, ListKomentar L);
 
 int GetTotalComments(CommentTree T);
+void CollectSubtreeIDs(CommentTree T, int *buffer, int *count);
 
 #endif

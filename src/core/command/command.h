@@ -9,6 +9,7 @@
 #include "../comment_handler/comment_handler.h"
 #include "../post_handler/post_handler.h"
 #include "../profile_handler/profile_handler.h"
+#include "../help_handler/help_handler.h"
 
 typedef enum {
     REGISTER,

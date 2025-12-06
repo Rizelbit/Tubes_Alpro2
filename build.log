@@ -1,5 +1,6 @@
 gcc -Wall -Wextra -Isrc -g -c src/main.c -o build/main.o
-gcc -Wall -Wextra -Isrc -g -c src/core/load.c -o build/core/load.o
+gcc -Wall -Wextra -Isrc -g -c src/core/load/load.c -o build/core/load/load.o
+gcc -Wall -Wextra -Isrc -g -c src/core/save/save.c -o build/core/save/save.o
 gcc -Wall -Wextra -Isrc -g -c src/core/command/command.c -o build/core/command/command.o
 gcc -Wall -Wextra -Isrc -g -c src/core/comment_handler/comment_handler.c -o build/core/comment_handler/comment_handler.o
 gcc -Wall -Wextra -Isrc -g -c src/adt/waktu/waktu.c -o build/adt/waktu/waktu.o
@@ -23,4 +24,6 @@ gcc -Wall -Wextra -Isrc -g -c src/adt/comment_tree/list_komentar.c -o build/adt/
 gcc -Wall -Wextra -Isrc -g -c src/adt/comment_tree/comment_tree.c -o build/adt/comment_tree/comment_tree.o
 gcc -Wall -Wextra -Isrc -g -c src/adt/comment/comment.c -o build/adt/comment/comment.o
 gcc -Wall -Wextra -Isrc -g -c src/core/user_handler/user_handler.c -o build/core/user_handler/user_handler.o
-gcc build/main.o build/core/load.o build/core/command/command.o build/core/comment_handler/comment_handler.o build/adt/waktu/waktu.o build/adt/voting/PostVoting.o build/adt/voting/CommentVoting.o build/adt/user/user.o build/adt/tree/tree.o build/adt/tree/linked_list_tree.o build/adt/subgrodit/subgrodit.o build/adt/stack/stack.o build/adt/social/social.o build/adt/post_comment/post_comment_manager.o build/adt/post/post.o build/adt/mesin_kata/mesinkata.o build/adt/mesin_karakter/mesinkarakter.o build/adt/list_berkait/linked_list_user.o build/adt/list_berkait/linked_list_subgroddit.o build/adt/list_berkait/linked_list_post.o build/adt/graph/graph_social.o build/adt/comment_tree/list_komentar.o build/adt/comment_tree/comment_tree.o build/adt/comment/comment.o build/core/user_handler/user_handler.o -o bin/main
+gcc -Wall -Wextra -Isrc -g -c src/core/post_handler/post_handler.c -o build/core/post_handler/post_handler.o
+gcc -Wall -Wextra -Isrc -g -c src/core/help_handler/help_handler.c -o build/core/help_handler/help_handler.o
+gcc build/main.o build/core/help_handler/help_handler.o build/core/load/load.o build/core/save/save.o build/core/command/command.o build/core/comment_handler/comment_handler.o build/adt/waktu/waktu.o build/adt/voting/PostVoting.o build/adt/voting/CommentVoting.o build/adt/user/user.o build/adt/tree/tree.o build/adt/tree/linked_list_tree.o build/adt/subgrodit/subgrodit.o build/adt/stack/stack.o build/adt/social/social.o build/adt/post_comment/post_comment_manager.o build/adt/post/post.o build/adt/mesin_kata/mesinkata.o build/adt/mesin_karakter/mesinkarakter.o build/adt/list_berkait/linked_list_user.o build/adt/list_berkait/linked_list_subgroddit.o build/adt/list_berkait/linked_list_post.o build/adt/graph/graph_social.o build/adt/comment_tree/list_komentar.o build/adt/comment_tree/comment_tree.o build/adt/comment/comment.o build/core/user_handler/user_handler.o -o bin/main
