@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 //Konstruktor
-UserVoteAddressPost CreateVotedUserPost (User *user, int value){
+UserVoteAddressPost CreateVotedUser (User *user, int value){
     UserVoteAddressPost node = malloc(sizeof(UserVoteNodePost));
     if (node != NULL) {
         node->user = user;
@@ -13,10 +13,11 @@ UserVoteAddressPost CreateVotedUserPost (User *user, int value){
     return node;
 }
 
-PostVoting CreateVotePost (Post *post){
+PostVoting CreateVotePost (char* author_id, char* id_post){
     PostVoting new_vote;
 
-    new_vote.post=post;
+    StrCpy(author_id,new_vote.author_id,MAX_USER_ID);
+    StrCpy(id_post,new_vote.id_post,POST_ID_MAX_LEN);
     new_vote.voters=NULL;
 
     return new_vote;
@@ -25,7 +26,7 @@ PostVoting CreateVotePost (Post *post){
 
 //Selektor
 const char* GetPostIdPost (const PostVoting *vote){
-    return vote->post->post_id;
+    return vote->id_post;
 }
 
 
@@ -53,9 +54,9 @@ int findUserVotePost (PostVoting vote, User *user){
     return 0;
 }
 
-void upvotePost (PostVoting *vote, User *user){
+void upvotePost (PostVoting *vote, User *user, ListUser L, ListPost P){
 
-    if (vote->post->user==user){
+    if (isStrEqual(vote->author_id,user->user_id)){
         printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         return;
     }
@@ -66,9 +67,12 @@ void upvotePost (PostVoting *vote, User *user){
             return;
         }
 
-
-        vote->post->upvotes+=1;
-        vote->post->user->karma+=1;
+        User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+        newData.karma+=1;
+        ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+        Post new_post=ListPostGet(P,ListPostFind(P,vote->id_post));
+        new_post.upvotes+=1;
+        ListPostSet(P,ListPostFind(P,vote->id_post),new_post);
 
         if (vote->voters==NULL){
             vote->voters=voted_user;
@@ -80,16 +84,22 @@ void upvotePost (PostVoting *vote, User *user){
             }
             p->next=voted_user;
         }
-        printf("Anda berhasil memberikan upvote pada post %s\n",vote->post->post_id);
+        printf("Anda berhasil memberikan upvote pada post %s\n",vote->id_post);
     }
     else{
         if (findUserVotePost(*vote, user)==1){
-            printf("Anda sudah memberi upvote pada post %s\n", vote->post->post_id);
+            printf("Anda sudah memberi upvote pada post %s\n", vote->id_post);
         }
         else{
-            vote->post->downvotes-=1;
-            vote->post->upvotes+=1;
-            vote->post->user->karma+=2;
+            User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+            newData.karma+=2;
+            ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+            Post new_post=ListPostGet(P,ListPostFind(P,vote->id_post));
+            new_post.upvotes+=1;
+            new_post.downvotes-=1;
+            SetListKomentar(P,ListPostFind(P,vote->id_post),new_post);
+
+
             UserVoteAddressPost p=vote->voters;
             while (p!=NULL) {
                 if (p->user==user){
@@ -98,15 +108,15 @@ void upvotePost (PostVoting *vote, User *user){
                 }   
                 p=p->next;
             }
-            printf("Vote Anda pada post %s berhasil diubah menjadi upvote\n",vote->post->post_id);
+            printf("Vote Anda pada post %s berhasil diubah menjadi upvote\n",vote->id_post);
         }
     }
 
 }
 
-void downvotePost (PostVoting *vote, User *user){
+void downvotePost (PostVoting *vote, User *user, ListUser L, ListPost P){
     
-    if (vote->post->user==user){
+    if (isStrEqual(vote->author_id,user->user_id)){
         printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         return;
     }
@@ -117,8 +127,12 @@ void downvotePost (PostVoting *vote, User *user){
             return;
         }
 
-        vote->post->downvotes+=1;
-        vote->post->user->karma-=1;
+        User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+        newData.karma-=1;
+        ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+        Post new_post=ListPostGet(P,ListPostFind(P,vote->id_post));
+        new_post.downvotes+=1;
+        ListPostSet(P,ListPostFind(P,vote->id_post),new_post);
 
         if (vote->voters==NULL){
             vote->voters=voted_user;
@@ -130,16 +144,21 @@ void downvotePost (PostVoting *vote, User *user){
             }
             p->next=voted_user;
         }
-        printf("Anda berhasil memberikan downvote pada post %s\n",vote->post->post_id);
+        printf("Anda berhasil memberikan downvote pada post %s\n",vote->id_post);
     }
     else{
         if (findUserVotePost(*vote, user)==-1){
-            printf("Anda sudah memberi downvote pada post %s\n", vote->post->post_id);
+            printf("Anda sudah memberi downvote pada post %s\n", vote->id_post);
         }
         else{
-            vote->post->downvotes+=1;
-            vote->post->upvotes-=1;
-            vote->post->user->karma-=2;
+            User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+            newData.karma-=2;
+            ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+            Post new_post=ListPostGet(P,ListPostFind(P,vote->id_post));
+            new_post.upvotes-=1;
+            new_post.downvotes+=1;
+            ListPostSet(P,ListPostFind(P,vote->id_post),new_post);
+            
             UserVoteAddressPost p=vote->voters;
             while (p!=NULL) {
                 if (p->user==user){
@@ -148,15 +167,15 @@ void downvotePost (PostVoting *vote, User *user){
                 }
                 p=p->next;
             }
-            printf("Vote Anda pada post %s berhasil diubah menjadi downvote\n",vote->post->post_id);
+            printf("Vote Anda pada post %s berhasil diubah menjadi downvote\n",vote->id_post);
         }
     }
 
 }
 
-void undovotePost(PostVoting *vote, User *user) {
+void undovotePost(PostVoting *vote, User *user, ListUser L, ListPost P) {
     if (!HasUserVotedPost(*vote, user)) {
-        printf("Anda belum memberikan vote pada post %s\n", vote->post->post_id);
+        printf("Anda belum memberikan vote pada post %s\n", vote->id_post);
         return;
     }
 
@@ -173,12 +192,20 @@ void undovotePost(PostVoting *vote, User *user) {
     }
 
     if (curr->value==1) {
-        vote->post->upvotes-=1;
-        vote->post->user->karma-=1;
+        User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+        newData.karma-=1;
+        ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+        Post new_post=ListPostGet(P,ListPostFind(P,vote->id_post));
+        new_post.upvotes-=1;
+        ListPostSet(P,ListPostFind(P,vote->id_post),new_post);
     } 
     else if (curr->value==-1) {
-        vote->post->downvotes-=1;
-        vote->post->user->karma+=1;
+        User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+        newData.karma+=1;
+        ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+        Post new_post=ListPostGet(P,ListPostFind(P,vote->id_post));
+        new_post.downvotes-=1;
+        ListPostSet(P,ListPostFind(P,vote->id_post),new_post);
     }
 
     if (prev == NULL) {
@@ -190,5 +217,5 @@ void undovotePost(PostVoting *vote, User *user) {
 
     free(curr);
 
-    printf("Vote Anda pada post %s berhasil dibatalkan.\n", vote->post->post_id);
+    printf("Vote Anda pada post %s berhasil dibatalkan.\n", vote->id_post);
 }
