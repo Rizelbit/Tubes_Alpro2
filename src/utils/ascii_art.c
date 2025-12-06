@@ -158,12 +158,3 @@ void printSubGroditt(){
     "     \\/          \\//_____/                   \\/                 \n"
     "\x1b[0m");
 }
-
-int main(){
-    printOpening();
-    printHelp();
-    printPosted();
-    printCommented();
-    printSubGroditt();
-    printVoted();
-}
