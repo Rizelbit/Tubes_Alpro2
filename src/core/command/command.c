@@ -49,10 +49,10 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
             HandleViewPost(*LS, *PM, *LK);
             break;
         case COMMENT:
-            CommentCommand(LS, LK, PM, currUser);
+            CommentCommand(LS, LK, PM, *currUser);
             break;
         case DELETE_COMMENT:
-            DeleteCommentCommand(LS, LK, PM, currUser);
+            DeleteCommentCommand(LS, LK, PM, *currUser);
             break;
         case REGISTER:
             RegisterUser(LU);
@@ -69,10 +69,10 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
             *currUser = NULL;
             break;
         case POST:
-            HandlePost(LS, PM, currUser);
+            HandlePost(LS, PM, *currUser);
             break;
         case DELETE_POST:
-            HandleDeletePost(LS, PM, currUser);
+            HandleDeletePost(LS, PM, *currUser);
             break;
         case QUIT:
             printf("Bye bye!\n");
@@ -93,7 +93,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
 
         case LOAD:
             {
-                if (currUser != NULL) {
+                if (*currUser != NULL || IsUserLoggedIn()) {
                     printf("Anda harus keluar (LOGOUT) terlebih dahulu untuk melakukan LOAD.\n");
                 } else {
                     printf("Masukkan nama folder yang hendak dimuat: ");
@@ -105,11 +105,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
             }
             break;
         case CREATE_SUBGRODDIT:
-            HandleCreateSubgrodditCommand(LS);
-            break;
         case VIEW_SUBGRODDIT:
-            HandleViewSubgrodditCommand(LS, LU);
-            break;
         case UPVOTE_POST:
         case DOWNVOTE_POST:
         case UNDOVOTE_POST:
@@ -129,7 +125,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
             HandleFollowingCommand(LU, SG);
             break;
         case HELP:
-            HandleHelpCommand(currUser);
+            HandleHelpCommand(*currUser);
             break;
         case INVALID:
             {

@@ -22,6 +22,7 @@ int main() {
     User *currentUser = NULL;
 
     printf("Selamat datang di Groddit!\n");
+    printOpening();
     printf("Silakan LOAD data terlebih dahulu atau mulai perintah.\n");
 
     while(1) {

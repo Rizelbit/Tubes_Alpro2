@@ -53,6 +53,12 @@ void RegisterUser(ListUser *LU) {
 
     printf("Masukkan password: ");
     STARTWORD();
+
+    if (currentWord.Length < 8 || currentWord.Length > 20) {
+        printf("Panjang password harus antara 8 hingga 20 karakter.\n");
+        return;
+    }
+
     char password_input[MAX_PASSWORD_STORED];
     CopyWordToCString(password_input, MAX_PASSWORD_STORED);
 

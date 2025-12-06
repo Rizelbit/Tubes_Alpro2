@@ -26,7 +26,7 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, char* name){
 
 void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mode, char* order){
     Subgroddit* sg = SearchSubgrodditName(name, LS);
-    char arrowDisplay;
+    const char *arrowDisplay;
     if (sg == NULL){
         printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT untuk membuatnya terlebih dahulu.\n", name);
         return;
