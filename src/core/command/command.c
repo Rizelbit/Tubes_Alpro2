@@ -29,7 +29,18 @@ command_state FindState(Word command) {
     return INVALID;
 }
 
-void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *currUser, ListUser *LU, SocialGraph *SG) {
+static User *GetUserPointerByIndex(ListUser *LU, int idx) {
+    NodeUser *p = LU->front;
+    int i = 0;
+    while (p != NULL && i < idx) {
+        p = p->next;
+        i++;
+    }
+    if (p == NULL) return NULL;
+    return &(p->info);
+}
+
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currUser, ListUser *LU, SocialGraph *SG) {
     STARTWORD();
     command_state now_command = FindState(currentWord);
 
@@ -44,13 +55,18 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *c
             DeleteCommentCommand(LS, LK, PM, currUser);
             break;
         case REGISTER:
-            printf("INI REGISTER\n");
+            RegisterUser(LU);
             break;
         case LOGIN:
-            printf("INI LOGIN\n");
+            Login(LU);
+            if (IsUserLoggedIn()) {
+                int idx = GetLoggedInUserIndex();
+                *currUser = GetUserPointerByIndex(LU, idx);
+            }
             break;
         case LOGOUT:
-            printf("INI LOGOUT\n");
+            Logout();
+            *currUser = NULL;
             break;
         case POST:
             HandlePost(LS, PM, currUser);
@@ -63,7 +79,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *c
             exit(0);
             break;
         case PROFILE:
-            HandleProfileCommand(LU, LS, LK, SG, currUser);
+            HandleProfileCommand(LU, LS, LK, SG, *currUser);
             break;
         case SAVE:
             {
@@ -97,9 +113,17 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *c
         case DOWNVOTE_COMMENT:
         case UNDOVOTE_COMMENT:
         case FOLLOW:
+            HandleFollowCommand(LU, SG);
+            break;
         case UNFOLLOW:
+            HandleUnfollowCommand(LU, SG);
+            break;
         case FOLLOWERS:
+            HandleFollowersCommand(LU, SG);
+            break;
         case FOLLOWING:
+            HandleFollowingCommand(LU, SG);
+            break;
         case HELP:
             HandleHelpCommand(currUser);
             break;
