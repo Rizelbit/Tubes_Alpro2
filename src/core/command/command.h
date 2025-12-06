@@ -35,7 +35,8 @@ typedef enum {
     FOLLOWING,
     SAVE,
     LOAD,
-    INVALID
+    INVALID,
+    HELP
 } command_state;
 
 command_state FindState(Word perintah);

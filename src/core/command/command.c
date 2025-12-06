@@ -25,6 +25,7 @@ command_state FindState(Word command) {
     if (isWordStrEqual(command, "FOLLOWING")) return FOLLOWING;
     if (isWordStrEqual(command, "SAVE")) return SAVE;
     if (isWordStrEqual(command, "LOAD")) return LOAD;
+    if (isWordStrEqual(command, "HELP")) return HELP;
     return INVALID;
 }
 
@@ -99,6 +100,9 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User *c
         case UNFOLLOW:
         case FOLLOWERS:
         case FOLLOWING:
+        case HELP:
+            HandleHelpCommand(currUser);
+            break;
         case INVALID:
             {
                 printf("Command tidak valid sama sekali!\n");
