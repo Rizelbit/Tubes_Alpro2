@@ -24,7 +24,7 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, const char* name){
 }
 
 
-void ViewSubgrodditCommand(ListSubgroddit LS, const char* name, const char* mode, const char* order){
+void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, const char* mode, const char* order){
     Subgroddit* sg = SearchSubgrodditName(name, LS);
     char arrowDisplay;
     if (sg == NULL){
@@ -71,7 +71,7 @@ void ViewSubgrodditCommand(ListSubgroddit LS, const char* name, const char* mode
     ListPost sortedPosts = SortListPost(posts, mode, order);
     for (int i = 1; i <= sortedPosts.length; i++){
         Post post = sortedPosts.front->info;
-        char authorName[MAX_USERNAME_LEN] = "dummy"; //pakai fungsi search name by id untuk dapetin name author
+        char authorName[MAX_USERNAME_LEN] = FindUsernameById(LU, post.author_id);
         printf("%d. [%s] %s (%d↑ / %d↓) - oleh %s\n", i, post.post_id, post.title, post.upvotes, post.downvotes, authorName);
     }
 
@@ -90,7 +90,7 @@ void HandleCreateSubgrodditCommand(ListSubgroddit* LS){
     CreateSubgrodditCommand(LS, subgrodditName);
 }
 
-void HandleViewSubgrodditCommand(ListSubgroddit* LS){
+void HandleViewSubgrodditCommand(ListSubgroddit* LS, ListUser* LU){
     ADVWORD();
     if (EndWord) {
         printf("Peringatan: Masukkan nama subgroddit. Contoh: VIEW_SUBGRODDIT r/algorithms HOT DECR\n");
@@ -112,7 +112,7 @@ void HandleViewSubgrodditCommand(ListSubgroddit* LS){
     }
     char *order = WordToString(currentWord);
 
-    ViewSubgrodditCommand(*LS, name, mode, order);
+    ViewSubgrodditCommand(*LS, *LU, name, mode, order);
 }
 
 
@@ -130,12 +130,22 @@ Subgroddit* SearchSubgrodditName(const char* name, ListSubgroddit LS){
 }
 
 char* GenerateNextSubgrodditID(ListSubgroddit LS){
-    int idNum = ListUserLength(LS) + 1;
+    int idNum = ListSubgrodditLength(LS) + 1;
     char newID[MAX_SUBGRODDIT_ID];
     sprintf(newID, "%d", idNum);
     return newID;
 }
 
+char* FindUsernameById(ListUser LU, char* targetid){
+    NodeUser* p = LU.front;
+    while (p != NULL){
+        if (isStrEqual(p->info.user_id, targetid)){
+            return p->info.username;
+        }
+        p = p->next;
+    }
+    return "Username Not Found";
+}
 
 ListPost SortListPost(ListPost posts, const char* mode, const char* order){
     //Membuat ListPost yang telah di sort menggunakan bubble sort
