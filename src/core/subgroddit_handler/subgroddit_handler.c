@@ -26,7 +26,7 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, const char* name){
 
 void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, const char* mode, const char* order){
     Subgroddit* sg = SearchSubgrodditName(name, LS);
-    char arrowDisplay;
+    const char *arrowDisplay;
     if (sg == NULL){
         printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT untuk membuatnya terlebih dahulu.\n", name);
         return;
@@ -34,7 +34,7 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, con
 
     ListPost posts = sg->posts;
     if (isStrEqual(order, "INCR")){
-        arrowDisplay = '↑';
+        arrowDisplay = "↑";
         if (isStrEqual(mode, "HOT")){
 
         }
@@ -47,7 +47,7 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, const char* name, con
         }
     }
     else if (isStrEqual(order, "DECR")){
-        arrowDisplay = '↓';
+        arrowDisplay = "↓";
         if (isStrEqual(mode, "HOT")){
 
         }
