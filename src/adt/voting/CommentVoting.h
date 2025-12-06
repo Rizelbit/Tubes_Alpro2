@@ -4,6 +4,10 @@
 #include <string.h>
 #include <stdlib.h>
 #include "../comment/comment.h"
+#include "../user/user.h"
+#include "../mesin_kata/mesinkata.h"
+#include "../list_berkait/linked_list_user.h"
+#include "../comment_tree/comment_tree.h"
 
 typedef struct tUserVoteNodeComment *UserVoteAddressComment;
 
@@ -15,23 +19,24 @@ typedef struct tUserVoteNodeComment {
 
 typedef struct
 {
-    Comment* comment;
+    char author_id[MAX_USER_ID];
+    int id_comment;
     UserVoteAddressComment voters;
 } CommentVoting;
 
 //Konstruktor
-UserVoteAddressComment CreateVotedUser(User *user, int value);
+UserVoteAddressComment CreateVotedUserComment(User *user, int value);
 
-CommentVoting CreateVoteComment(Comment *comment);
+CommentVoting CreateVoteComment(char *author_id, int id_comment);
 
 boolean HasUserVotedComment (CommentVoting vote, User *user);
 
 int findUserVoteComment (CommentVoting vote, User *user);
 
-void upvoteComment (CommentVoting *vote, User *user);
+void upvoteComment (CommentVoting *vote, User *user, ListUser L, ListKomentar C);
 
-void downvoteComment (CommentVoting *vote, User *user);
+void downvoteComment (CommentVoting *vote, User *user, ListUser L, ListKomentar C);
 
-void undovoteComment(CommentVoting *vote, User *user);
+void undovoteComment(CommentVoting *vote, User *user, ListUser L, ListKomentar C);
 
 #endif

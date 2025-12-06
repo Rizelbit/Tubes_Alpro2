@@ -23,7 +23,6 @@ typedef struct {
     Waktu created_at;
     int upvotes;
     int downvotes;
-    User* user;
 } Post;
 
 /**
@@ -40,7 +39,6 @@ void CreatePost(Post *p,
                 char *content,
                 Waktu created_at,
                 int upvotes,
-                int downvotes,
-                User* user);
+                int downvotes);
 
 #endif

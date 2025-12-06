@@ -1,10 +1,12 @@
 #ifndef POST_VOTING_H
 #define POST_VOTING_H
 #include <stdio.h>
-#include <string.h>
 #include "../post/post.h"
 #include "../user/user.h"
 #include "../boolean.h"
+#include "../list_berkait/linked_list_user.h"
+#include "../list_berkait/linked_list_post.h"
+#include "../mesin_karakter/mesinkarakter.h"
 
 typedef struct tUserVoteNodePost *UserVoteAddressPost;
 
@@ -16,28 +18,26 @@ typedef struct tUserVoteNodePost {
 
 typedef struct
 {
-    Post *post;
+    char author_id[MAX_USER_ID];
+    char id_post[POST_ID_MAX_LEN];
     UserVoteAddressPost voters; 
 } PostVoting;
 
 //Konstruktor
 UserVoteAddressPost CreateVotedUser(User *user, int value);
 
-PostVoting CreateVotePost(Post *post);
-
-//Selektor
-const char* GetPostIdPost(const PostVoting *vote);
-
+PostVoting CreateVotePost(char* author_id, char* id_post);
 
 //Operator
 boolean HasUserVotedPost (PostVoting vote, User *user);
 
 int findUserVotePost (PostVoting vote, User *user);
 
-void upvotePost (PostVoting *vote, User *user);
+void upvotePost (PostVoting *vote, User *user, ListUser L, ListPost P);
 
-void downvotePost (PostVoting *vote, User *user);
+void downvotePost (PostVoting *vote, User *user, ListUser L, ListPost P);
 
-void undovotePost(PostVoting *vote, User *user);
+void undovotePost(PostVoting *vote, User *user, ListUser L, ListPost P);
 
 #endif
+

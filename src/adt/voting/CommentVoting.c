@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include "CommentVoting.h"
 
+
 //Konstruktor
-UserVoteAddressComment CreateVotedUser (User *user, int value){
+UserVoteAddressComment CreateVotedUserComment (User *user, int value){
     UserVoteAddressComment node = malloc(sizeof(UserVoteNodeComment));
     if (node != NULL) {
         node->user = user;
@@ -13,10 +14,11 @@ UserVoteAddressComment CreateVotedUser (User *user, int value){
 }
 
 
-CommentVoting CreateVoteComment (Comment *comment){
+CommentVoting CreateVoteComment (char* author_id, int id_comment){
     CommentVoting new_vote;
 
-    new_vote.comment=comment;
+    StrCpy(author_id,new_vote.author_id,MAX_USERNAME_LEN);
+    new_vote.id_comment=id_comment;
     new_vote.voters=NULL;
 
     return new_vote;
@@ -46,9 +48,9 @@ int findUserVoteComment (CommentVoting vote, User *user){
     return 0;
 }
 
-void upvoteComment (CommentVoting *vote, User *user){
+void upvoteComment (CommentVoting *vote, User *user, ListUser L, ListKomentar C){
 
-    if (vote->comment->user==user){
+    if (isStrEqual(vote->author_id,user->user_id)){
         printf("Anda tidak dapat memberikan vote pada comment Anda sendiri!");
         return;
     }
@@ -59,9 +61,12 @@ void upvoteComment (CommentVoting *vote, User *user){
             return;
         }
 
-
-        vote->comment->upvotes+=1;
-        vote->comment->user->karma+=1;
+        User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+        newData.karma+=1;
+        ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+        Comment new_comment=GetCommentFromList(C,vote->id_comment);
+        new_comment.upvotes+=1;
+        SetListKomentar(C,GetIdxComment(C,vote->id_comment),new_comment);
 
         if (vote->voters==NULL){
             vote->voters=voted_user;
@@ -73,16 +78,21 @@ void upvoteComment (CommentVoting *vote, User *user){
             }
             p->next=voted_user;
         }
-        printf("Anda berhasil memberikan upvote pada comment %d di Post %s",vote->comment->idx,vote->comment->post->post_id);
+        printf("Anda berhasil memberikan upvote pada comment %d di Post %s",vote->id_comment,GetCommentFromList(C,vote->id_comment).post_id);
     }
     else{
         if (findUserVoteComment(*vote, user)==1){
-            printf("Anda sudah memberi upvote pada comment %d di Post %s",vote->comment->idx,vote->comment->post->post_id);
+            printf("Anda sudah memberi upvote pada comment %d di Post %s",vote->id_comment,GetCommentFromList(C,vote->id_comment).post_id);
         }
         else{
-            vote->comment->downvotes-=1;
-            vote->comment->upvotes+=1;
-            vote->comment->user->karma+=2;
+            User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+            newData.karma+=2;
+            ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+            Comment new_comment=GetCommentFromList(C,vote->id_comment);
+            new_comment.upvotes+=1;
+            new_comment.downvotes-=1;
+            SetListKomentar(C,GetIdxComment(C,vote->id_comment),new_comment);
+
             UserVoteAddressComment p=vote->voters;
             while (p!=NULL) {
                 if (p->user==user){
@@ -91,15 +101,15 @@ void upvoteComment (CommentVoting *vote, User *user){
                 }   
                 p=p->next;
             }
-            printf("Vote Anda pada comment %d %s berhasil diubah menjadi upvote",vote->comment->idx,vote->comment->post->post_id);
+            printf("Vote Anda pada comment %d %s berhasil diubah menjadi upvote",vote->id_comment,GetCommentFromList(C,vote->id_comment).post_id);
         }
     }
 
 }
 
-void downvoteComment (CommentVoting *vote, User *user){
+void downvoteComment (CommentVoting *vote, User *user, ListUser L, ListKomentar C){
     
-    if (vote->comment->user==user){
+    if (isStrEqual(vote->author_id,user->user_id)){
         printf("Anda tidak dapat memberikan vote pada comment Anda sendiri!");
         return;
     }
@@ -110,8 +120,12 @@ void downvoteComment (CommentVoting *vote, User *user){
             return;
         }
 
-        vote->comment->downvotes+=1;
-        vote->comment->user->karma-=1;
+        User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+        newData.karma-=1;
+        ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+        Comment new_comment=GetCommentFromList(C,vote->id_comment);
+        new_comment.downvotes+=1;
+        SetListKomentar(C,GetIdxComment(C,vote->id_comment),new_comment);
 
         if (vote->voters==NULL){
             vote->voters=voted_user;
@@ -123,16 +137,21 @@ void downvoteComment (CommentVoting *vote, User *user){
             }
             p->next=voted_user;
         }
-        printf("Anda berhasil memberikan downvote pada comment %d di Post %s",vote->comment->idx,vote->comment->post->post_id);
+        printf("Anda berhasil memberikan downvote pada comment %d di Post %s",vote->id_comment,GetCommentFromList(C,vote->id_comment).post_id);
     }
     else{
         if (findUserVoteComment(*vote, user)==-1){
-            printf("Anda sudah memberi downvote pada comment %d di Post %s",vote->comment->idx,vote->comment->post->post_id);
+            printf("Anda sudah memberi downvote pada comment %d di Post %s",vote->id_comment,GetCommentFromList(C,vote->id_comment).post_id);
         }
         else{
-            vote->comment->downvotes+=1;
-            vote->comment->upvotes-=1;
-            vote->comment->user->karma-=2;
+            User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+            newData.karma-=2;
+            ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+            Comment new_comment=GetCommentFromList(C,vote->id_comment);
+            new_comment.downvotes+=1;
+            new_comment.upvotes-=1;
+            SetListKomentar(C,GetIdxComment(C,vote->id_comment),new_comment);
+
             UserVoteAddressComment p=vote->voters;
             while (p!=NULL) {
                 if (p->user==user){
@@ -141,15 +160,15 @@ void downvoteComment (CommentVoting *vote, User *user){
                 }
                 p=p->next;
             }
-            printf("Vote Anda pada comment %d %s berhasil diubah menjadi downvote",vote->comment->idx,vote->comment->post->post_id);
+            printf("Vote Anda pada comment %d %s berhasil diubah menjadi downvote",vote->id_comment,GetCommentFromList(C,vote->id_comment).post_id);
         }
     }
 
 }
 
-void undovoteComment(CommentVoting *vote, User *user) {
+void undovoteComment(CommentVoting *vote, User *user, ListUser L, ListKomentar C) {
     if (!HasUserVotedComment(*vote, user)) {
-        printf("Anda belum memberikan vote pada comment %d di Post %s",vote->comment->idx,vote->comment->post->post_id);
+        printf("Anda belum memberikan vote pada comment %d di Post %s",vote->id_comment,GetCommentFromList(C,vote->id_comment).post_id);
         return;
     }
 
@@ -166,12 +185,20 @@ void undovoteComment(CommentVoting *vote, User *user) {
     }
 
     if (curr->value==1) {
-        vote->comment->upvotes-=1;
-        vote->comment->user->karma-=1;
+        User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+        newData.karma-=1;
+        ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+        Comment new_comment=GetCommentFromList(C,vote->id_comment);
+        new_comment.upvotes-=1;
+        SetListKomentar(C,GetIdxComment(C,vote->id_comment),new_comment);
     } 
     else if (curr->value==-1) {
-        vote->comment->downvotes-=1;
-        vote->comment->user->karma+=1;
+        User newData=ListUserGet(L,ListUserFind(L,vote->author_id));
+        newData.karma+=1;
+        ListUserSet(L,ListUserFind(L,vote->author_id),newData);
+        Comment new_comment=GetCommentFromList(C,vote->id_comment);
+        new_comment.downvotes-=1;
+        SetListKomentar(C,GetIdxComment(C,vote->id_comment),new_comment);
     }
 
     if (prev == NULL) {
@@ -183,5 +210,5 @@ void undovoteComment(CommentVoting *vote, User *user) {
 
     free(curr);
 
-    printf("Vote Anda pada comment %d %s berhasil dibatalkan.\n", vote->comment->idx,vote->comment->post->post_id);
+    printf("Vote Anda pada comment %d %s berhasil dibatalkan.\n", vote->id_comment,GetCommentFromList(C,vote->id_comment).post_id);
 }

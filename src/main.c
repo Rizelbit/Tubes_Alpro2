@@ -26,7 +26,7 @@ int main() {
 
     while(1) {
         printf(">> ");
-        InputCommand(&daftarSubgroddit, &commentManager, &daftarKomentar, currentUser, &daftarUser, &socialGraph);
+        InputCommand(&daftarSubgroddit, &commentManager, &daftarKomentar, &currentUser, &daftarUser, &socialGraph);
     }
 
     return 0;
