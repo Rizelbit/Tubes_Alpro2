@@ -26,7 +26,7 @@ void DeallocCommentTree(CommentTree *T);
 CommentTree SearchComment(CommentTree T, int comment_id);
 CommentTree FindParentNode(CommentTree T, int child_id);
 
-void AddTopLevelComment(CommentTree *T, Comment C);
+void AddTopLevelComment(CommentTree *T, Comment C); 
 void AddReplyToComment(CommentTree T, int parent_id, Comment C);
 void DeleteComment(CommentTree *T, int comment_id);
 
@@ -34,5 +34,6 @@ void DeleteComment(CommentTree *T, int comment_id);
 void DisplayCommentTree(CommentTree T, ListKomentar L);
 
 int GetTotalComments(CommentTree T);
+void CollectSubtreeIDs(CommentTree T, int *buffer, int *count);
 
 #endif

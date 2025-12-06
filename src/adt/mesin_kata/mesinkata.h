@@ -4,7 +4,7 @@
 #include "../boolean.h"
 #include "../mesin_karakter/mesinkarakter.h"
 
-#define NMax 2048
+#define NMax 50
 #define BLANK ' '
 
 typedef struct
@@ -84,5 +84,14 @@ void CopyWordCSV();
 
 int WordToInt(Word w);
 char* WordToString(Word w);
+
+/**
+ * Membaca input string panjang dari terminal (stdin) sampai bertemu MARK (;).
+ * Input akan disimpan ke dalam buffer 'output'.
+ * Fungsi ini otomatis melakukan START() di dalamnya untuk memulai pembacaan baris baru.
+ * * @param output Buffer tujuan penyimpanan string
+ * @param maxLen Kapasitas maksimum buffer
+ */
+void ReadLongString(char *output, int maxLen);
 
 #endif

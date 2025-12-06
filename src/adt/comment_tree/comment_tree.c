@@ -1,4 +1,4 @@
-#include "adt/comment_tree/comment_tree.h"
+#include "comment_tree.h"
 #include <stdio.h>
 
 void CreateCommentTree(CommentTree *T) {
@@ -156,7 +156,7 @@ void DisplayCommentRecursive(CommentTree T, int level, ListKomentar L) {
         PrintIndentation(level);
         printf("[%d] (%s) %s\n", c.comment_id, c.author_id, c.content);
         PrintIndentation(level);
-        printf("%d upvotes | %d downvotes\n", c.upvotes, c.downvotes);
+        printf("%d upvotes ↑  | %d downvotes ↓\n", c.upvotes, c.downvotes);
     } else {
         PrintIndentation(level);
         printf("[ID:%d] (data tidak ditemukan)\n", T->comment_id);
@@ -180,4 +180,23 @@ int GetTotalComments(CommentTree T) {
  if (T == NULL) return 0;
 
     return 1 + GetTotalComments(T->first_child) + GetTotalComments(T->next_sibling);
+}
+
+static void collectRecursive(CommentTree T, int *buffer, int *count) {
+    if (T == NULL) return;
+
+    buffer[*count] = T->comment_id;
+    (*count)++;
+
+    collectRecursive(T->first_child, buffer, count);
+    collectRecursive(T->next_sibling, buffer, count);
+}
+
+void CollectSubtreeIDs(CommentTree T, int *buffer, int *count) {
+    if (T == NULL) return;
+
+    buffer[*count] = T->comment_id;
+    (*count)++;
+
+    collectRecursive(T->first_child, buffer, count);
 }

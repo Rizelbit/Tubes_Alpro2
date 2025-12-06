@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "adt/comment_tree/list_komentar.h"
+#include "list_komentar.h"
 
 void CreateListKomentar(ListKomentar *L) {
     *L = NULL;
@@ -70,4 +70,25 @@ int LengthListKomentar(ListKomentar L) {
         P = P->next;
     }
     return count;
+}
+
+void DeleteKomentarID(ListKomentar *L, int comment_id) {
+    if (*L == NULL) return;
+
+    AddressKomentar P = *L;
+    AddressKomentar Prev = NULL;
+
+    while (P != NULL) {
+        if (P->info.comment_id == comment_id) {
+            if (Prev == NULL) {
+                *L = P->next;
+            } else {
+                Prev->next = P->next;
+            }
+            free(P);
+            return;
+        }
+        Prev = P;
+        P = P->next;
+    }
 }
