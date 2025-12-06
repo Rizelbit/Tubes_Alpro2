@@ -138,9 +138,77 @@ char* GenerateNextSubgrodditID(ListSubgroddit LS){
 
 
 ListPost SortListPost(ListPost posts, const char* mode, const char* order){
-    return posts;
-}
+    //Membuat ListPost yang telah di sort menggunakan bubble sort
+    ListPost newPosts = ListPostCreate();
+    NodePost* p = posts.front;
+    
+    while (p != NULL){
+        ListPostPushBack(&newPosts, p->info);
+        p = p->next;
+    }
 
+    if (ListPostIsEmpty(newPosts)) return posts;
+
+    boolean swapped;
+    NodePost* ptr;
+    NodePost* lptr = NULL;
+
+    boolean isIncr = false;
+    if (isStrEqual(order, "INCR")) isIncr = true;
+
+    if (isStrEqual(mode, "HOT")){
+        do {
+            swapped = 0;
+            ptr = newPosts.front;
+            
+            while (ptr->next != lptr) {
+                boolean swap = false;
+                if (isIncr){
+                    swap = ptr->info.upvotes < ptr->next->info.upvotes;
+                }
+                else{
+                    swap = ptr->info.upvotes > ptr->next->info.upvotes;
+                }
+
+                if (swap) {
+                    Post temp = ptr->info;
+                    ptr->info = ptr->next->info;
+                    ptr->next->info = temp;
+                    swapped = true;
+                }
+                ptr = ptr->next;
+            }
+            lptr = ptr;
+        } while (swapped);
+    }
+    else{
+        do {
+            swapped = 0;
+            ptr = newPosts.front;
+            
+            while (ptr->next != lptr) {
+                boolean swap = false;
+
+                Waktu timeCur = ptr->info.created_at;
+                Waktu timeNext = ptr->next->info.created_at;
+                if (isIncr){
+                    if (CompareWaktu(timeCur, timeNext) == -1) isIncr = true;
+                }
+                else{
+                    if (CompareWaktu(timeCur, timeNext) == 1) isIncr = true;
+                }
+                if (swap) {
+                    Post temp = ptr->info;
+                    ptr->info = ptr->next->info;
+                    ptr->next->info = temp;
+                    swapped = true;
+                }
+                ptr = ptr->next;
+            }
+            lptr = ptr;
+        } while (swapped);
+    }
+}
 
 boolean IsSubgrodditExist(const char* name, ListSubgroddit LS){
     return (SearchSubgrodditName(name, LS) != NULL);
